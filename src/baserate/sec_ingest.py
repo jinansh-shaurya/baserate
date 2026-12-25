@@ -313,52 +313,218 @@ def normalize_text(raw: str) -> str:
 
 # Heading patterns. Anchored to line starts; optional ITEM numbering covers
 # 10-K (Item 7 MD&A, Item 1A Risk) and 10-Q (Item 2 MD&A, Item 1A Risk).
+# Phase-15 variants found in the 500-filing sample (section_missing was
+# concentrated in FDX/WFC/PPL/KEYS/ICE):
+#   FDX  "...ANALYSIS OF RESULTS OF OPERATIONS AND FINANCIAL CONDITION"
+#        (reversed order)
+#   PPL  "Item 2. Combined Management's Discussion..." and the heading
+#        wrapped across lines ("...Financial Condition and\n\nResults...")
+#   WFC  "Item 2.\nManagement's Discussion... (Financial Review)" in the
+#        TOC, body headed only "Financial Review" (alias fallback below)
+#   KEYS "...RESULTS OF OPERATIONS (Unaudited)"
+#   WSM  "...RESULTS OF OPERATIONS FORWARD-LOOKING STATEMENTS" (merged)
+#   ICE  "ITEM 1(A). RISK FACTORS"
+#   MCD  "ITEM 1A. Risk Factors and Cautionary Statement Regarding
+#        Forward-Looking Statements"
+_ITEM = r"(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*[.\-—:)]\s*)?"
+_MDna_TITLE = (
+    r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+AND\s+ANALYSIS"
+    r"(?:\s+OF\s+(?:FINANCIAL\s+CONDITION\s+AND\s+RESULTS\s+OF\s+OPERATIONS"
+    r"|RESULTS\s+OF\s+OPERATIONS\s+AND\s+FINANCIAL\s+CONDITION))?"
+    r"(?:\s*\([^)\n]{1,40}\))?(?:\s+FORWARD-LOOKING\s+STATEMENTS)?"
+)
 _MDna_HEADING = re.compile(
-    r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*)?"
-    r"MANAGEMENT'?S\s+DISCUSSION\s+AND\s+ANALYSIS"
-    r"(?:\s+OF\s+FINANCIAL\s+CONDITION\s+AND\s+RESULTS\s+OF\s+OPERATIONS)?"
-    r"[ \t]*\.?[ \t]*$",
+    r"^[ \t]*" + _ITEM + _MDna_TITLE + r"[ \t]*\.?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+# ITEM number alone on its line, title on the next (WFC TOC style).
+_MDna_HEADING_SPLIT = re.compile(
+    r"^[ \t]*ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*\n[ \t]*" + _MDna_TITLE
+    + r"[ \t]*\.?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+# Bank alias: WFC's MD&A body is headed only "Financial Review" (the TOC
+# maps Item 2 MD&A to "(Financial Review)"). Used only when no substantial
+# MD&A-titled section exists, so an in-MD&A subheading never replaces it.
+_MDna_ALIAS = re.compile(
+    r"^[ \t]*FINANCIAL\s+REVIEW\d?[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
 _RISK_HEADING = re.compile(
-    r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*)?RISK\s+FACTORS[ \t]*\.?[ \t]*$",
+    r"^[ \t]*" + _ITEM + r"RISK\s+FACTORS"
+    r"(?:\s+AND\s+CAUTIONARY\s+STATEMENT"
+    r"(?:\s+REGARDING\s+FORWARD-LOOKING\s+STATEMENTS"
+    r"|\s+ABOUT\s+FORWARD-LOOKING\s+INFORMATION)?)?"
+    r"(?:\s*\([^)\n]{1,40}\))?[ \t]*\.?[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
 # Any following ITEM / PART heading ends a section.
 _BOUNDARY = re.compile(
-    r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-—:)]|PART\s+(?:I{1,3}|IV|V)\b)",
+    r"^[ \t]*(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*[.\-—:)]"
+    r"|PART\s+(?:I{1,3}|IV|V)\b)",
     re.IGNORECASE | re.MULTILINE,
 )
 
-_SECTION_PATTERNS = {"mdna": _MDna_HEADING, "risk_factors": _RISK_HEADING}
+_RISK_HEADING_SPLIT = re.compile(
+    r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*[.\-—:)]\s*\n[ \t]*"
+    r"RISK\s+FACTORS[ \t]*\.?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+_SECTION_PATTERNS = {
+    "mdna": (_MDna_HEADING, _MDna_HEADING_SPLIT),
+    "risk_factors": (_RISK_HEADING, _RISK_HEADING_SPLIT),
+}
 
 
-def _extract_one(text: str, pattern: re.Pattern) -> Optional[dict]:
-    """Pick the heading occurrence with the longest body.
+def _is_toc_like(body: str) -> bool:
+    """True for a table-of-contents fragment masquerading as a section.
 
-    Table-of-contents entries match the heading too, but their "body" up to
-    the next ITEM line is a page number / a few lines, so the real section
-    (longest body) wins.
+    TOC "bodies" are short and made of short lines / page numbers, unlike
+    a real short section (e.g. a 200-char "no material changes" Risk
+    Factors update, which is one long sentence). Phase 14 counted some
+    TOC fragments as sections and then as insufficient_evidence.
     """
-    best: Optional[dict] = None
-    for match in pattern.finditer(text):
-        body_start = match.end()
-        boundary = _BOUNDARY.search(text, body_start)
-        body_end = boundary.start() if boundary else len(text)
-        body = text[body_start:body_end].strip()
-        # Drop a lone trailing page number left by TOC-style lines.
-        if len(body) < 40:
-            continue
-        if best is None or len(body) > len(best["text"]):
+    if len(body) >= 2000:
+        return False
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    if len(lines) < 4:
+        return False
+    short = sum(1 for ln in lines if len(ln.split()) <= 4)
+    return short / len(lines) >= 0.6
+
+
+def _candidates(text: str, patterns) -> list[dict]:
+    out, seen_starts = [], set()
+    for pattern in patterns:
+        for match in pattern.finditer(text):
+            if match.start() in seen_starts:
+                continue
+            seen_starts.add(match.start())
+            body_start = match.end()
+            boundary = _BOUNDARY.search(text, body_start)
+            body_end = boundary.start() if boundary else len(text)
+            body = text[body_start:body_end].strip()
+            if len(body) < 40 or _is_toc_like(body):
+                continue
             start = text.index(body, body_start) if body else body_start
-            best = {
+            out.append({
                 "heading": match.group(0).strip(),
                 "text": body,
                 "char_start": start,
                 "char_end": start + len(body),
-            }
-    return best
+            })
+    return out
 
+
+def _extract_one(text: str, patterns) -> Optional[dict]:
+    """Pick the heading occurrence with the longest body.
+
+    Table-of-contents entries match the heading too, but their "body" up to
+    the next ITEM line is a page number / a few lines (rejected as
+    TOC-like), so the real section (longest body) wins.
+    """
+    cands = _candidates(text, patterns)
+    return max(cands, key=lambda c: len(c["text"]), default=None)
+
+
+# Heading-like lines used only to classify a *missing* section: is there
+# a heading we failed to parse (extractor bug), or is the item genuinely
+# absent from the filing (common for 10-Q Risk Factors with no material
+# changes, where Item 1A is omitted entirely)?
+_HEADING_LIKE = {
+    "mdna": re.compile(
+        r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*)?"
+        r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+AND\s+ANALYSIS\b",
+        re.IGNORECASE | re.MULTILINE),
+    "risk_factors": re.compile(
+        r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*[.\-—:)]",
+        re.IGNORECASE | re.MULTILINE),
+}
+
+
+def classify_missing_section(raw_text: str, section: str,
+                             form: Optional[str] = None) -> str:
+    """Why a section is absent: never fabricate, but do not blame the
+    extractor for a section the filing does not contain.
+
+    Returns "amendment_partial" (10-K/A / 10-Q/A often restate only some
+    items), "heading_unparsed" (a heading-like line exists but no body
+    was extracted -- a real extractor failure), or "absent_no_item"
+    (no such item in the filing, e.g. 10-Q omitting Item 1A).
+    """
+    if form and form.strip().upper().endswith("/A"):
+        return "amendment_partial"
+    text = normalize_text(raw_text)
+    pattern = _HEADING_LIKE.get(section)
+    if pattern is not None and pattern.search(text):
+        return "heading_unparsed"
+    return "absent_no_item"
+
+
+
+# Expected item numbering: MD&A is Item 2 (10-Q) / Item 7 (10-K), Risk
+# Factors Item 1A; the next item after each bounds the section.
+_EXPECTED_ITEMS = {
+    "mdna": ({"2", "7"}, {"3", "7A", "8"}),
+    "risk_factors": ({"1A"}, {"1B", "2"}),
+}
+_BOUNDARY_ITEM = re.compile(
+    r"^[ \t]*ITEM\s+(\d+)\s*(?:\(\s*([A-Z])\s*\)|([A-Z]))?\s*[.\-—:)]",
+    re.IGNORECASE | re.MULTILINE)
+
+
+def _extended_toc_candidate(text: str, section: str) -> Optional[dict]:
+    """Rescue a section whose only heading sits in its own contents page.
+
+    JPM style: "Item 2.\nManagement's Discussion..." heads a contents
+    list, the MD&A body follows with no repeated heading, and the next
+    real boundary (Item 3) is hundreds of pages later -- while every
+    contents-page boundary is clustered within ~1k chars. Phase 14
+    mined keyword "signals" from that contents fragment and called it
+    ok; phase 15 first rejected it as TOC-like and lost the section.
+
+    Guarded tightly so a main-TOC heading cannot swallow the filing:
+    the heading must carry the expected item number, and the closing
+    boundary must be the expected next item at a real-section distance
+    (>20k chars). A bare TOC title line (WAT) or a Risk Factors TOC
+    line in a 10-Q that omits Item 1A (MKC) does not qualify.
+    """
+    expected, next_items = _EXPECTED_ITEMS[section]
+    for pattern in _SECTION_PATTERNS[section]:
+        for match in pattern.finditer(text):
+            item = _BOUNDARY_ITEM.match(match.group(0))
+            if not item:
+                continue
+            number = item.group(1) + (item.group(2) or item.group(3) or "")
+            if number.upper() not in expected:
+                continue
+            for boundary in _BOUNDARY.finditer(text, match.end()):
+                if boundary.start() - match.end() <= 20000:
+                    continue
+                b_item = _BOUNDARY_ITEM.match(
+                    text[boundary.start():boundary.start() + 40])
+                if not b_item:
+                    continue
+                b_number = (b_item.group(1)
+                            + (b_item.group(2) or b_item.group(3) or ""))
+                if b_number.upper() not in next_items:
+                    continue
+                body = text[match.end():boundary.start()]
+                # Strip the contents-page prefix: start at the first
+                # prose line (>=15 words), e.g. JPM's introduction.
+                offset = 0
+                for line in body.splitlines(keepends=True):
+                    if len(line.split()) >= 15:
+                        break
+                    offset += len(line)
+                body = body[offset:].strip()
+                if len(body) < 5000:
+                    continue
+                start = text.index(body, match.end())
+                return {"heading": match.group(0).strip(), "text": body,
+                        "char_start": start,
+                        "char_end": start + len(body)}
+    return None
 
 def extract_sections(raw_text: str) -> dict:
     """Return {'mdna': {...}|None, 'risk_factors': {...}|None}.
@@ -368,8 +534,23 @@ def extract_sections(raw_text: str) -> dict:
     never fabricated.
     """
     text = normalize_text(raw_text)
-    return {name: _extract_one(text, pattern)
-            for name, pattern in _SECTION_PATTERNS.items()}
+    sections = {name: _extract_one(text, patterns)
+                for name, patterns in _SECTION_PATTERNS.items()}
+    for name in sections:
+        # Only when nothing was found: a short real section (e.g. JPM
+        # Item 1A "no material changes") must never be replaced by an
+        # extended contents-page span covering the MD&A.
+        if sections[name] is None:
+            extended = _extended_toc_candidate(text, name)
+            if extended is not None:
+                sections[name] = extended
+    mdna = sections["mdna"]
+    if mdna is None or len(mdna["text"]) < 1000:
+        alias = _extract_one(text, (_MDna_ALIAS,))
+        if alias is not None and len(alias["text"]) >= 5000 and (
+                mdna is None or len(alias["text"]) > len(mdna["text"])):
+            sections["mdna"] = alias
+    return sections
 
 
 def attach_sections(filing: Filing, raw_text: str) -> Filing:

@@ -48,13 +48,15 @@ try:  # repo package layout
     from baserate.nebius_client import (ExtractionRequest, NebiusClient,
                                         NebiusConfig, TIER_INPUT_TOKEN_CAPS,
                                         estimate_tokens)
-    from baserate.sec_ingest import extract_sections, normalize_text
+    from baserate.sec_ingest import (classify_missing_section, extract_sections,
+                                    normalize_text)
 except ImportError:  # standalone sibling layout
     from validator import validate, norm  # type: ignore
     from nebius_client import (ExtractionRequest, NebiusClient,  # type: ignore
                                NebiusConfig, TIER_INPUT_TOKEN_CAPS,
                                estimate_tokens)
-    from sec_ingest import extract_sections, normalize_text  # type: ignore
+    from sec_ingest import (classify_missing_section, extract_sections,  # type: ignore
+                         normalize_text)
 
 EXTRACTION_METHOD = "mock_keyword_pipeline"
 SECTION_LABELS = {"mdna": "MD&A", "risk_factors": "Risk Factors"}
@@ -217,6 +219,18 @@ def targeted_excerpt(section_text: str, tier: str = "historical") -> dict:
     Lead sentences are kept for context even without keywords.
     """
     cap = TIER_INPUT_TOKEN_CAPS[tier]
+    # Short sections (the typical 10-Q Risk Factors "no material changes"
+    # update is ~50 tokens) go whole and verbatim: keyword sentence
+    # picking could drop the one sentence that is the entire content,
+    # and there is no cost saving to protect at this size.
+    if estimate_tokens(section_text) <= cap and len(section_text) <= 4000:
+        excerpt = re.sub(r"\s+", " ", section_text).strip()
+        return {"excerpt": excerpt,
+                "estimated_tokens": estimate_tokens(excerpt),
+                "cap_tokens": cap,
+                "sentences_kept": len(_sentences(section_text)),
+                "sentences_total": len(_sentences(section_text)),
+                "truncated": False, "whole_section": True}
     sents = _sentences(section_text)
     scored = []
     for i, s in enumerate(sents):
@@ -239,7 +253,7 @@ def targeted_excerpt(section_text: str, tier: str = "historical") -> dict:
     return {"excerpt": excerpt, "estimated_tokens": estimate_tokens(excerpt),
             "cap_tokens": cap, "sentences_kept": len(chosen),
             "sentences_total": len(sents),
-            "truncated": len(chosen) < len(sents)}
+            "truncated": len(chosen) < len(sents), "whole_section": False}
 
 
 # --- local texts / fetch queue ----------------------------------------------
@@ -279,6 +293,38 @@ def fetch_queue(sample: list[dict], local: dict[str, Path],
                       "tier": f.get("tier", "historical"),
                       "url": f.get("url")})
     return queue
+
+
+# --- insufficient-evidence taxonomy -----------------------------------------
+#
+# Phase 14: 211/1000 rows were insufficient_evidence, 206 of them Risk
+# Factors. That is mostly *real filing content*, not extractor failure:
+# a 10-Q Risk Factors section that says "no material changes" contains
+# no keyword signal to cite, and inventing one would be fabrication.
+# Classify the reason so downstream (analogues / gate) can treat a
+# no-material-change quarter as a genuine no-change observation instead
+# of missing data, and so the ok-rate denominator is honest.
+
+_NO_MATERIAL_CHANGE = re.compile(
+    r"no (material|significant|substantial) (changes|updates|new risk)|"
+    r"not (materially )?changed|no changes (to|in) (the |our )?risk|"
+    r"remain(s|ed)? (materially )?unchanged", re.IGNORECASE)
+_INCORPORATED = re.compile(
+    r"incorporated by reference|information required by this item is "
+    r"incorporated|can be found under|set forth under the caption",
+    re.IGNORECASE)
+
+
+def insufficient_reason(section_text: str) -> str:
+    """Classify a section that yielded no citable keyword signal."""
+    text = section_text or ""
+    if _NO_MATERIAL_CHANGE.search(text):
+        return "no_material_change"
+    if _INCORPORATED.search(text):
+        return "incorporated_by_reference"
+    if len(text) < 600:
+        return "short_section_no_keyword"
+    return "no_keyword_match"
 
 
 # --- batch run ---------------------------------------------------------------
@@ -334,9 +380,18 @@ def run_pipeline(filings_path, texts_dir, out_dir, sample_n: int = 500,
                 continue
             sec = sections.get(name)
             if not sec:
+                # Distinguish extractor failure (heading present, body
+                # unparsed) from a section the filing genuinely does
+                # not contain (10-Q omitting Item 1A, partial
+                # amendment). Only the former is section_missing.
+                reason = classify_missing_section(raw, name, f.get("form"))
                 row = {"ledger_key": key, "ticker": f["ticker"],
                        "accession": f["accession"], "section": label,
-                       "tier": f["tier"], "status": "section_missing",
+                       "tier": f["tier"],
+                       "status": ("section_missing"
+                                  if reason == "heading_unparsed"
+                                  else "section_absent"),
+                       "missing_reason": reason,
                        "extraction_method": EXTRACTION_METHOD}
                 ledger[key] = row; new_rows.append(row); continue
             ex = targeted_excerpt(sec["text"], tier=f["tier"])
@@ -356,7 +411,10 @@ def run_pipeline(filings_path, texts_dir, out_dir, sample_n: int = 500,
                    "sentences_total": ex["sentences_total"],
                    "estimated_input_tokens": result.estimated_input_tokens,
                    "estimated_cost_usd": result.estimated_cost_usd,
-                   "detail": result.detail}
+                   "detail": result.detail,
+                   "section_chars": len(sec["text"]),
+                   "section_heading": sec["heading"][:120],
+                   "excerpt_whole_section": ex.get("whole_section", False)}
             if result.extraction is not None:
                 # Gate against the FULL filing text, not the excerpt:
                 # a quote that only exists in our excerpting is a bug.
@@ -379,6 +437,12 @@ def run_pipeline(filings_path, texts_dir, out_dir, sample_n: int = 500,
                     row["extraction"] = result.extraction
                 else:
                     row["status"] = "quarantined"
+            if row["status"] == "insufficient_evidence":
+                reason = insufficient_reason(sec["text"])
+                row["insufficient_reason"] = reason
+                # A no-material-change quarter is a real no-change
+                # observation for analogues, not missing data.
+                row["usable_as_no_change"] = reason == "no_material_change"
             ledger[key] = row; new_rows.append(row)
 
     if new_rows:
@@ -423,6 +487,21 @@ def validation_report(sample, rows, queue, rejected, sample_n) -> dict:
         "fetch_eta_seconds_at_5rps": round(len(queue) / 5.0, 1),
         "section_rows": len(rows),
         "status_counts": dict(Counter(r["status"] for r in rows)),
+        "missing_reason_counts": dict(Counter(
+            r["missing_reason"] for r in rows if r.get("missing_reason"))),
+        "insufficient_reason_counts": dict(Counter(
+            r["insufficient_reason"] for r in rows
+            if r.get("insufficient_reason"))),
+        "usable_as_no_change_rows": sum(
+            1 for r in rows if r.get("usable_as_no_change")),
+        # Ok-rate among sections actually present in the filing:
+        # section_absent rows are not extractor failures.
+        "ok_rate_present_sections": (
+            round(sum(1 for r in rows if r["status"] == "ok")
+                  / max(1, sum(1 for r in rows
+                               if r["status"] != "section_absent")), 4)),
+        "filings_with_ok_section": len({
+            r["accession"] for r in rows if r["status"] == "ok"}),
         "validator_pass_rate": (round(len(passed) / len(extracted), 4)
                                 if extracted else None),
         "citation_validity": (round(cit_ok / cit_total, 4)
