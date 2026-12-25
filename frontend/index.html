@@ -3,7 +3,7 @@
 <title>BaseRate — Know the usual move</title><link rel="stylesheet" href="styles.css"></head>
 <body>
 <header><h1>BaseRate</h1><p>How much does this stock usually move — and does its latest filing change that?</p>
-<p class="sample">63 tickers: calibrated ranges (rolling-5y + conformal, filing-event backtest) · latest real SEC filing per ticker, mock extraction labelled (not Nebius) · not financial advice</p></header>
+<p class="sample">63 tickers: calibrated ranges (rolling-5y + conformal, filing-event backtest) · latest real 10-K/10-Q + latest 8-K per ticker as separate evidence tiers, mock extraction labelled (not Nebius) · not financial advice</p></header>
 <main>
 <section class="search"><label for="q">Type a ticker</label>
 <input id="q" list="tickers" placeholder="NVDA or Nvidia — 63 tickers" autocomplete="off">
@@ -14,7 +14,7 @@
 <p>BaseRate shows historical 1/5/20-trading-day move ranges, cited filing changes, and historical analogues with sample sizes. It does <strong>not</strong> predict prices, give buy/sell recommendations, or score CEOs/employees.</p>
 <p>n counts overlapping windows, not independent observations. Typical move is the median absolute move; the middle half (p25–p75) is shown because ranges are asymmetric. Extracted filing signals do not claim a wider/narrower effect until the analogue width test passes.</p>
 <p>Planned core: filing extraction/inference on Nebius AI Cloud (not wired in yet — the filing signals below come from an offline mock keyword pilot over the real filings, with summaries curated against verbatim quotes; no Nebius inference has run). Limits: survivorship bias (current S&amp;P 500), filing lag, analogue sparsity. Every filing claim must cite a verbatim excerpt or it does not render.</p>
-<p>Base-rate source: Yahoo Finance chart API adjusted close, 10 years daily (unofficial free source; licence/terms check needed before submission). Filing signals cite the latest real EDGAR 10-K/10-Q per ticker (63 tickers; NVDA/AAPL/JPM curated mock pilot, other 60 mock keyword pipeline — both labelled, neither is Nebius). Analogues/width test currently only for NVDA/AAPL/JPM. No sample filing signals are shown.</p>
+<p>Base-rate source: Yahoo Finance chart API adjusted close, 10 years daily (unofficial free source; licence/terms check needed before submission). Filing signals cite the latest real EDGAR 10-K/10-Q per ticker (63 tickers; NVDA/AAPL/JPM curated mock pilot, other 60 mock keyword pipeline — both labelled, neither is Nebius). The latest 8-K current report per ticker is shown as a separate evidence tier (mock keyword extraction over the primary document only, furnished exhibits not fetched, width effect untested) and never changes the 10-K/10-Q verdict or analogues. Analogues/width test currently only for NVDA/AAPL/JPM. No sample filing signals are shown.</p>
 <p class="disclaimer">Historical ranges, not a forecast. Not financial advice.</p></section>
 </main>
 <script src="app.js"></script></body></html>
