@@ -14,6 +14,7 @@ dir records url/bytes/sha256/status per accession.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
@@ -49,16 +50,25 @@ def dest_name(row: dict) -> str:
 
 def fetch_one(url: str, opener=urllib.request.urlopen, retries: int = 3,
               sleep=time.sleep) -> bytes:
+    # gzip: filing HTML is ~3MB identity; compressed transfer keeps a
+    # scale chunk polite in bandwidth too, request rate unchanged.
     req = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
-        "Accept-Encoding": "identity",
+        "Accept-Encoding": "gzip",
         "Host": ALLOWED_HOST,
     })
     last = None
     for attempt in range(retries + 1):
         try:
             with opener(req, timeout=120) as resp:
-                return resp.read()
+                data = resp.read()
+                enc = ""
+                headers = getattr(resp, "headers", None)
+                if headers is not None:
+                    enc = (headers.get("Content-Encoding") or "").lower()
+                if "gzip" in enc or data[:2] == b"\x1f\x8b":
+                    data = gzip.decompress(data)
+                return data
         except urllib.error.HTTPError as e:
             last = e
             if e.code not in (429, 500, 502, 503, 504) or attempt == retries:
