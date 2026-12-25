@@ -1,0 +1,17 @@
+{
+  "NVDA": {
+    "name": "Nvidia",
+    "sector": "Information Technology",
+    "cik": 1045810
+  },
+  "AAPL": {
+    "name": "Apple Inc.",
+    "sector": "Information Technology",
+    "cik": 320193
+  },
+  "JPM": {
+    "name": "JPMorgan Chase",
+    "sector": "Financials",
+    "cik": 19617
+  }
+}
