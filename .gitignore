@@ -1,0 +1,25 @@
+# Secrets / local config — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Fetched / generated data (licence-check before publishing any of it)
+data/output/
+output/
+cache/
+build/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
