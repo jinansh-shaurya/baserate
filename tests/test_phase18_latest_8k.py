@@ -114,8 +114,9 @@ class TestPhase18(unittest.TestCase):
                 for s in k["signals"]:
                     self.assertEqual(s["accession"],
                                      k["filing"]["accession"], sym)
-                    self.assertEqual(s["extractionMethod"],
-                                     "mock_keyword_8k", sym)
+                    self.assertIn(s["extractionMethod"],
+                                  ("mock_keyword_8k",
+                                   "mock_keyword_8k_exhibit"), sym)
 
 
 if __name__ == "__main__":
