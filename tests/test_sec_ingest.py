@@ -191,5 +191,111 @@ class SectionExtractionTest(unittest.TestCase):
         self.assertEqual(filing.text_hash, other.text_hash)
 
 
+
+class Phase15HeadingVariantsTest(unittest.TestCase):
+    """FDX/WFC/PPL/KEYS/ICE/MCD/WSM patterns from the 500 sample."""
+
+    BODY = ("Demand and margins moved during the period as supply "
+            "constraints eased and competition intensified across our "
+            "principal markets and product lines in the quarter.\n\n")
+
+    def _mdna(self, heading):
+        text = (heading + "\n\n" + self.BODY * 3
+                + "ITEM 3. QUANTITATIVE DISCLOSURES\n\nNone.")
+        return si.extract_sections(text)["mdna"]
+
+    def test_fdx_reversed_order(self):
+        mdna = self._mdna(
+            "ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF RESULTS "
+            "OF OPERATIONS AND FINANCIAL CONDITION")
+        self.assertIn("Demand and margins", mdna["text"])
+
+    def test_ppl_combined_and_wrapped(self):
+        mdna = self._mdna(
+            "Item 2. Combined Management's Discussion and Analysis of "
+            "Financial Condition and\n\nResults of Operations")
+        self.assertIn("Demand and margins", mdna["text"])
+
+    def test_keys_unaudited_and_wsm_forward_looking_suffix(self):
+        for heading in (
+            "Item 2. Management's Discussion and Analysis of Financial "
+            "Condition and Results of Operations (Unaudited)",
+            "ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL "
+            "CONDITION AND RESULTS OF OPERATIONS FORWARD-LOOKING STATEMENTS",
+        ):
+            self.assertIn("Demand and margins", self._mdna(heading)["text"])
+
+    def test_wfc_financial_review_alias_not_toc(self):
+        toc = ("Item 2.\n\nManagement's Discussion and Analysis of "
+               "Financial Condition and Results of Operations "
+               "(Financial Review)\n\nSummary Financial Data\n\n2\n\n"
+               "Overview\n\n3\n\nEarnings Performance\n\n5\n\n"
+               "Balance Sheet Analysis\n\n16\n\nITEM 3. QUANTITATIVE\n\n"
+               "Market risk text that is not MD&A at all here.\n\n")
+        body = "Financial Review1\n\nOverview\n\n" + self.BODY * 60
+        mdna = si.extract_sections(toc + body)["mdna"]
+        self.assertIn("Demand and margins", mdna["text"])
+        self.assertNotIn("Summary Financial Data", mdna["text"])
+
+    def test_ice_item_1_paren_a_and_mcd_cautionary_suffix(self):
+        for heading in (
+            "ITEM 1(A). RISK FACTORS",
+            "ITEM 1A. Risk Factors and Cautionary Statement Regarding "
+            "Forward-Looking Statements",
+        ):
+            text = (heading + "\n\n" + self.BODY * 3
+                    + "ITEM 2. PROPERTIES\n\nHeadquarters.")
+            risk = si.extract_sections(text)["risk_factors"]
+            self.assertIn("Demand and margins", risk["text"], heading)
+
+    def test_toc_fragment_not_a_section(self):
+        text = ("ITEM 1A. RISK FACTORS\n\n46\n\nItem 2\n\nUnregistered "
+                "Sales\n\n46\n\nItem 6\n\nExhibits\n\n47\n\n"
+                "Signatures\n\n48\n\nITEM 2. PROPERTIES\n\nHQ.")
+        self.assertIsNone(si.extract_sections(text)["risk_factors"])
+
+    def test_short_no_material_change_section_kept(self):
+        text = ("ITEM 1A. RISK FACTORS\n\nThere have been no material "
+                "changes to the risk factors disclosed in our Annual "
+                "Report on Form 10-K for the year then ended.\n\n"
+                "ITEM 2. UNREGISTERED SALES\n\nNone.")
+        risk = si.extract_sections(text)["risk_factors"]
+        self.assertIn("no material changes", risk["text"])
+
+    def test_jpm_contents_page_mdna_and_split_risk_heading(self):
+        prose = ("The following discussion explains our results and "
+                 "financial condition for the quarter in considerable "
+                 "detail for investors.\n\n")
+        text = ("Item 2.\n\nManagement's Discussion and Analysis of "
+                "Financial Condition and Results of Operations.\n\n"
+                "Executive Overview\n\n5\n\nLiquidity Risk\n\n40\n\n"
+                "Item 3.\n\nQuantitative Disclosures.\n\n181\n\n"
+                "Item 4.\n\nControls\n\n181\n\n"
+                + prose * 200
+                + "Item 3.\n\nQuantitative and Qualitative Disclosures "
+                  "About Market Risk.\n\nSee MD&A.\n\n"
+                  "Item 1A.\n\nRisk Factors.\n\nRefer to the risk "
+                  "factors in our Annual Report on Form 10-K.\n\n"
+                  "Item 2.\n\nUnregistered Sales\n\nNone.")
+        sections = si.extract_sections(text)
+        self.assertIn("following discussion explains",
+                      sections["mdna"]["text"])
+        self.assertNotIn("Executive Overview", sections["mdna"]["text"])
+        self.assertIn("Refer to the risk factors",
+                      sections["risk_factors"]["text"])
+
+    def test_classify_missing(self):
+        no_item = "PART II\n\nITEM 2. UNREGISTERED SALES\n\nNone."
+        self.assertEqual(
+            si.classify_missing_section(no_item, "risk_factors", "10-Q"),
+            "absent_no_item")
+        self.assertEqual(
+            si.classify_missing_section(no_item, "risk_factors", "10-K/A"),
+            "amendment_partial")
+        unparsed = "ITEM 1A. RISK FACTORS\n\nITEM 2. PROPERTIES\n\nHQ."
+        self.assertEqual(
+            si.classify_missing_section(unparsed, "risk_factors", "10-Q"),
+            "heading_unparsed")
+
 if __name__ == "__main__":
     unittest.main()
