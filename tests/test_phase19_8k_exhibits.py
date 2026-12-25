@@ -120,21 +120,22 @@ class TestPhase19(unittest.TestCase):
             if not p.exists():
                 continue
             d = json.loads(p.read_text())
-            self.assertEqual(len(d["tickers"]), 63)
+            self.assertEqual(len(d["tickers"]), 503)
             from collections import Counter
             self.assertEqual(Counter(t["latest8k"]["exhibitStatus"]
-                                     for t in d["tickers"].values()),
+                                     for t in d["tickers"].values() if "latest8k" in t),
                              {"not_applicable": 30, "ok": 28,
                               "insufficient_evidence": 5})
             self.assertEqual(Counter(t["latest8k"]["status"]
-                                     for t in d["tickers"].values()),
+                                     for t in d["tickers"].values() if "latest8k" in t),
                              {"ok": 41, "insufficient_evidence": 22})
-            sigs = [s for t in d["tickers"].values()
+            sigs = [s for t in d["tickers"].values() if "latest8k" in t
                     for s in t["latest8k"]["signals"]]
             self.assertEqual(Counter(s["extractionMethod"] for s in sigs),
                              {"mock_keyword_8k_exhibit": 109,
                               "mock_keyword_8k": 27})
             for sym, t in d["tickers"].items():
+                if "latest8k" not in t: continue
                 k = t["latest8k"]
                 self.assertFalse(k["widthTested"], sym)
                 self.assertEqual(t["evidenceTiers"][1], k, sym)

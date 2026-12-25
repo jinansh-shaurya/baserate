@@ -82,6 +82,20 @@ class TestExcerpt(unittest.TestCase):
         for s in ex["excerpt"].split(". "):
             self.assertIn(s.strip().rstrip("."), text)
 
+    def test_joined_excerpt_never_exceeds_cap_by_rounding(self):
+        # Phase 21: 4 rejected_oversize at 3001-3002 tokens vs the
+        # 3000 cap -- per-sentence token estimates fit individually
+        # but the joined excerpt rounded over. The cap is unchanged;
+        # the excerpt must trim to fit it.
+        for width in (37, 53, 71, 97, 131):
+            text = " ".join(
+                "Demand margin risk " + "x" * width
+                + f" sentence {i} discusses supply and competition."
+                for i in range(400))
+            ex = targeted_excerpt(text, tier="historical")
+            self.assertLessEqual(ex["estimated_tokens"], 3000, width)
+            self.assertGreater(ex["sentences_kept"], 0)
+
     def test_short_section_kept_whole(self):
         ex = targeted_excerpt("Demand rose strongly during this quarter. Margins held broadly steady overall this period.")
         self.assertFalse(ex["truncated"])

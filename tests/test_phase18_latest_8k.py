@@ -101,8 +101,9 @@ class TestPhase18(unittest.TestCase):
             if not p.exists():
                 continue
             d = json.loads(p.read_text())
-            self.assertEqual(len(d["tickers"]), 63)
+            self.assertEqual(len(d["tickers"]), 503)
             for sym, t in d["tickers"].items():
+                if "latest8k" not in t: continue
                 self.assertEqual([x["tier"] for x in t["evidenceTiers"]],
                                  ["periodic_10k_q", "current_8k"], sym)
                 k = t["latest8k"]

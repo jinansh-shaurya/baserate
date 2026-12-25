@@ -297,5 +297,122 @@ class Phase15HeadingVariantsTest(unittest.TestCase):
             si.classify_missing_section(unparsed, "risk_factors", "10-Q"),
             "heading_unparsed")
 
+class Phase23HeadingVariantsTest(unittest.TestCase):
+    """Phase-21 2,000-filing sample: 49 section_missing patterns."""
+
+    BODY = Phase15HeadingVariantsTest.BODY
+
+    def _mdna(self, heading, tail="ITEM 3. QUANTITATIVE DISCLOSURES"):
+        text = heading + "\n\n" + self.BODY * 3 + tail + "\n\nNone."
+        return si.extract_sections(text)["mdna"]
+
+    def _risk(self, heading, body=None):
+        text = (heading + "\n\n" + (body or self.BODY * 3)
+                + "ITEM 2. PROPERTIES\n\nHeadquarters.")
+        return si.extract_sections(text)["risk_factors"]
+
+    def test_item_separator_variants(self):
+        for heading in (
+            "Item 2 \u2013 Management's Discussion and Analysis of "
+            "Financial Condition and Results of Operations",
+            "ITEM 2 | Management's Discussion and Analysis of "
+            "Financial Condition and Results of Operations",
+            "ITEM 2 / MANAGEMENT'S DISCUSSION AND ANALYSIS OF "
+            "FINANCIAL CONDITION AND RESULTS",
+            "ITEM 2Management's Discussion and Analysis of Financial "
+            "Condition and Results of Operations",
+            "ITEM 7 MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL "
+            "CONDITION AND RESULTS OF OPERATIONS",
+            "Part I. Item 2. Management's Discussion and Analysis of "
+            "Financial Condition and Results of Operations",
+        ):
+            self.assertIn("Demand and margins",
+                          self._mdna(heading)["text"], heading)
+
+    def test_mdna_title_variants(self):
+        for heading in (
+            "MANAGEMENT'S DISCUSSION & ANALYSIS",
+            "ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF "
+            "CONSOLIDATED FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+            "Item 2.MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL "
+            "CONDITION, AND RESULTS OF OPERATIONS",
+            "Item 2. Management's Discussion and Analysis of Financial "
+            "Condition and Result of Operations",
+            "ITEM 2. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL "
+            "CONDITION AND RESULTS OF OPERATION",
+            "Item 2. Management's Discussion and Analysis of Financial "
+            "Condition and Results of Operations (dollars in millions, "
+            "except per share data, unless otherwise indicated)",
+            "Item 2. Management's Discussion and Analysis of Financial "
+            "Condition and Results of Operations for the Three and Six "
+            "Month Periods Ended June 30, 2018 and 2017",
+        ):
+            self.assertIn("Demand and margins",
+                          self._mdna(heading)["text"], heading)
+
+    def test_risk_heading_variants(self):
+        for heading in (
+            "ITEM 1A RISK FACTORS",
+            "Item 1A \u2013 Risk Factors",
+            "Item 1A -\nRisk Factors",
+            "Item 1A.Risk\n Factors",
+            "\ufeffItem 1A. Risk Factors",
+            "Item 1A.\u2003 Risk Factors",
+        ):
+            self.assertIn("Demand and margins",
+                          self._risk(heading)["text"], heading)
+
+    def test_risk_heading_dash_prose_same_line(self):
+        risk = self._risk(
+            "Item 1A. Risk Factors \u2014 There are a number of "
+            "factors that may adversely affect the Company's business, "
+            "financial results or stock price in future periods.",
+            body="")
+        self.assertIn("adversely affect", risk["text"])
+
+    def test_short_prose_risk_body_not_toc(self):
+        # Incorporated-by-reference prose with short lines around it
+        # (ECL/DE/ROL/GEV style) is a real section, not a TOC fragment.
+        body = ("\u200b\n\nIn our report on Form 10-K for the year "
+                "ended December 31, 2022, we identify under Item 1A "
+                "important factors which could affect our financial "
+                "performance in future periods.\n\n22\n\n")
+        risk = self._risk("Item 1A. Risk Factors", body=body)
+        self.assertIn("important factors", risk["text"])
+
+    def test_prose_cross_reference_is_not_boundary(self):
+        # DGX style: body opens with a line-start cross-reference.
+        body = (" Item 1A. of our Annual Report on Form 10-K for the "
+                "year ended December 31, 2025 includes a discussion of "
+                "our risk factors. There have been no material changes "
+                "in the risk factors since that report was filed.\n\n")
+        risk = self._risk("Item 1A. Risk Factors", body=body)
+        self.assertIn("no material changes", risk["text"])
+
+    def test_own_item_subheading_does_not_end_section(self):
+        # AIG style: in-MD&A subheading repeats the item number.
+        text = ("ITEM 2 | Management's Discussion and Analysis of "
+                "Financial Condition and Results of Operations\n\n"
+                + self.BODY * 3
+                + "ITEM 2 | Use of Non-GAAP Measures\n\n"
+                + self.BODY * 3
+                + "ITEM 3. QUANTITATIVE DISCLOSURES\n\nNone.")
+        mdna = si.extract_sections(text)["mdna"]
+        self.assertGreater(len(mdna["text"]), len(self.BODY) * 5)
+
+    def test_contents_only_risk_heading_stays_missing(self):
+        # GEV/GE style: heading only in the Part II contents list,
+        # content incorporated by reference in a footnote. Never
+        # fabricate a section from the contents list.
+        text = ("Item 1.Legal Proceedings\n27-28\n\n"
+                "Item 1A.Risk Factors(a)\n\n"
+                "Item 2.Unregistered Sales of Equity Securities\n\n"
+                "Item 6.Exhibits\n33-34\n\n"
+                "(a) For a discussion of our risk factors, refer to "
+                "the information statement furnished as an exhibit to "
+                "a Current Report on Form 8-K earlier this year.\n")
+        self.assertIsNone(si.extract_sections(text)["risk_factors"])
+
+
 if __name__ == "__main__":
     unittest.main()
