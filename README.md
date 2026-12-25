@@ -14,7 +14,7 @@ Built for the Nebius AI Builder Hackathon by Jinansh Shah + Shaurya Sancheti
 Nebius AI Cloud (batch extraction, promo credits only, no paid billing);
 Token Factory is not required.
 
-> **Real demo data (NVDA/AAPL/JPM), mock extraction pilot — not Nebius yet.**
+> **Real demo data, 63 tickers (phase 17): calibrated ranges + latest real SEC filing per ticker, mock extraction labelled — not Nebius yet.**
 > `frontend/data.json` carries real 1/5/20-day base rates as of 24 Dec 2026
 > (Yahoo Finance chart API adjusted close, 10y daily — unofficial free
 > source, licence/terms check still needed before submission; Stooq
@@ -87,7 +87,7 @@ Dockerfile      static demo image + batch job (command override)
 docker-compose.yml  demo service + profile-gated batch, scale-to-zero
 scripts/        build_pilot_signals.py, build_real_analogues.py (real demo)
 data/           master_real.json (ticker name/sector/CIK for the demo)
-frontend/       static demo page + generated real data.json (NVDA/AAPL/JPM)
+frontend/       static demo page + generated real data.json (63 tickers, phase 17)
 label-pack-60/  60-filing blind label pack (stage A/B sheets, scoring)
 tests/          unittest suites + fixtures (sample/synthetic, labelled)
 docs/           per-module design notes
