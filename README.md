@@ -14,7 +14,7 @@ Built for the Nebius AI Builder Hackathon by Jinansh Shah + Shaurya Sancheti
 Nebius AI Cloud (batch extraction, promo credits only, no paid billing);
 Token Factory is not required.
 
-> **Real demo data, 63 tickers (phases 17–19): calibrated ranges + latest real SEC filing per ticker + a separate latest-8-K evidence tier, mock extraction labelled — not Nebius yet.**
+> **Real demo data, all 503 S&P 500 tickers (phases 17–22): calibrated ranges + form/volatility analogues for every ticker (484 width-tested: 438 no clear change, 35 wider, 11 narrower; 9 exploratory, 10 insufficient); rich filing signals + latest-8-K tier for the original 63, latest-filing metadata only for the other 440, mock extraction labelled — not Nebius yet.**
 > `frontend/data.json` carries real 1/5/20-day base rates as of 24 Dec 2026
 > (Yahoo Finance chart API adjusted close, 10y daily — unofficial free
 > source, licence/terms check still needed before submission; Stooq
@@ -96,7 +96,7 @@ docker-compose.yml  demo service + profile-gated batch, scale-to-zero
 scripts/        build_pilot_signals.py, build_real_analogues.py (real demo),
                 phase18_latest_8k.py, phase19_8k_exhibits.py (8-K tier)
 data/           master_real.json (ticker name/sector/CIK for the demo)
-frontend/       static demo page + generated real data.json (63 tickers, phases 17–19)
+frontend/       static demo page + generated real data.json (503 tickers, phases 17–23)
 label-pack-60/  60-filing blind label pack (stage A/B sheets, scoring)
 tests/          unittest suites + fixtures (sample/synthetic, labelled)
 docs/           per-module design notes + per-phase reports
@@ -113,10 +113,12 @@ contact string per SEC fair-access rules.
 
 ## Status / roadmap
 
-- Done (25 Dec 2026): 63-ticker calibrated demo, real analogues with
-  width verdicts, latest-8-K + furnished-exhibit evidence tier,
-  60-filing label pack, 279 offline tests + CI. Extraction is still
-  mock keyword (labelled in data and UI); no Nebius inference yet.
+- Done (25 Dec 2026): 503-ticker calibrated demo (conformal factors
+  63-fit, not re-fit at scale), real analogues with width verdicts for
+  all 503, rich signals + latest-8-K/furnished-exhibit tier for 63,
+  60-filing label pack, 288 offline tests + CI. Extraction is still
+  mock keyword (63) / none yet (440), labelled in data and UI; no
+  Nebius inference yet.
 - Jan 3: Nebius AI Cloud credits + no-card deployment proof
 - Jan 17: A/B/C go/no-go gate (does filing context beat base rates?)
 - Feb 7: MVP · Feb 21: freeze · Mar 11: submit
