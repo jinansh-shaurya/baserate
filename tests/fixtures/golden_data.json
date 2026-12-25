@@ -1,0 +1,105 @@
+{
+  "asOf": "2025-02-24",
+  "disclaimer": "Historical ranges, not a forecast. Not financial advice.",
+  "sample": true,
+  "tickers": {
+    "DEMO": {
+      "analogueSummary": "Not enough similar cases to say",
+      "analogues": [],
+      "asOf": "2025-02-24",
+      "filing": {
+        "accession": "0001-25-000001",
+        "badge": "10-Q \u00b7 filed 19 Feb 2025",
+        "cik": null,
+        "citationNote": "Sample citation \u2014 fictional accession, no EDGAR filing.",
+        "edgarUrl": null,
+        "filed": "2025-02-19",
+        "periodEnd": "2024-12-31",
+        "type": "10-Q"
+      },
+      "filingSignal": "wider",
+      "filingVerdict": "Signals extracted \u2014 width effect untested",
+      "lastClose": 166.8,
+      "nDisclosure": "n counts overlapping windows, not independent observations.",
+      "name": "Demo Corp",
+      "ranges": [
+        {
+          "days": 1,
+          "max": 5.1,
+          "mean": 0.2,
+          "middleHalf": [
+            -0.8,
+            1.1
+          ],
+          "min": -3.9,
+          "n": 299,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -1.8,
+          "p25": -0.8,
+          "p50": 0.2,
+          "p75": 1.1,
+          "p90": 2.1,
+          "stdev": 1.5,
+          "typical": 0.9
+        },
+        {
+          "days": 5,
+          "max": 9.0,
+          "mean": 0.3,
+          "middleHalf": [
+            -1.6,
+            2.2
+          ],
+          "min": -8.0,
+          "n": 295,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -3.5,
+          "p25": -1.6,
+          "p50": 0.4,
+          "p75": 2.2,
+          "p90": 4.5,
+          "stdev": 3.2,
+          "typical": 1.9
+        },
+        {
+          "days": 20,
+          "max": 18.0,
+          "mean": 1.4,
+          "middleHalf": [
+            -3.2,
+            5.8
+          ],
+          "min": -15.0,
+          "n": 280,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -7.0,
+          "p25": -3.2,
+          "p50": 1.2,
+          "p75": 5.8,
+          "p90": 11.0,
+          "stdev": 6.8,
+          "typical": 4.5
+        }
+      ],
+      "sector": "Industrials",
+      "signals": [
+        {
+          "accession": "0001-25-000001",
+          "citationNote": "Sample citation \u2014 fictional accession, no EDGAR filing.",
+          "edgarUrl": null,
+          "filed": "2025-02-19",
+          "form": "10-Q",
+          "quote": "Supply constraints continued to limit shipments of certain products during the quarter.",
+          "section": "MD&A",
+          "summary": "Supply constraints continued to limit shipments."
+        }
+      ],
+      "ticker": "DEMO",
+      "verdict": "Demo Corp usually moves about 0.9% in a day and 4.5% in a month (typical = median absolute move; middle half of months -3.2% to +5.8%, so the range is not symmetric around zero). Filing signals were extracted (cited below); whether they widen the usual range is untested \u2014 not enough similar cases yet.",
+      "widthTested": false
+    }
+  }
+}

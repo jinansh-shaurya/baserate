@@ -1,0 +1,212 @@
+{
+  "DEMO": {
+    "as_of": "2026-11-19",
+    "cases": [
+      {
+        "accession": "0000000000-20-000001",
+        "distance": 0.31,
+        "filed_at": "2023-03-15",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": 0.112,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker",
+          "same filing type (10-Q)",
+          "shared signals: supply_constraints:increased"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-21-000001",
+        "distance": 0.12,
+        "filed_at": "2022-11-10",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": -0.041,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker",
+          "shared signals: supply_constraints:increased"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-22-000001",
+        "distance": 0.05,
+        "filed_at": "2024-08-20",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": 0.023,
+          "5": 0.02
+        },
+        "reasons": [
+          "sector peer (Industrials)",
+          "same filing type (10-Q)"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "PEER",
+        "tier": 3,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-23-000001",
+        "distance": 0.42,
+        "filed_at": "2023-05-12",
+        "filing_type": "10-K",
+        "outcomes": {
+          "1": 0.01,
+          "20": 0.184,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-24-000001",
+        "distance": 0.18,
+        "filed_at": "2021-06-01",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-25-000001",
+        "distance": 0.22,
+        "filed_at": "2020-02-14",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": 0.067,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-26-000001",
+        "distance": 0.26,
+        "filed_at": "2019-09-09",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": -0.089,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      },
+      {
+        "accession": "0000000000-27-000001",
+        "distance": 0.48,
+        "filed_at": "2018-04-04",
+        "filing_type": "10-Q",
+        "outcomes": {
+          "1": 0.01,
+          "20": 0.031,
+          "5": 0.02
+        },
+        "reasons": [
+          "same ticker"
+        ],
+        "sector": "Industrials",
+        "signals": [
+          "supply_constraints:increased"
+        ],
+        "ticker": "DEMO",
+        "tier": 1,
+        "weight": 0.8
+      }
+    ],
+    "composition": {
+      "same_ticker": 14,
+      "sector_peers": 4
+    },
+    "disclaimer": "Historical analogues, not a forecast. Not financial advice.",
+    "distinct_dates": 17,
+    "distinct_tickers": 3,
+    "horizons": {
+      "1": null,
+      "20": {
+        "iqr": 0.1,
+        "median": 0.012,
+        "median_abs_move": 0.068,
+        "n": 18,
+        "n_eff": 16.4,
+        "p25": -0.03,
+        "p75": 0.07,
+        "pct_exceed_typical": 72.2,
+        "pct_up": 61.1,
+        "verdict": "wider",
+        "width_ratio": 1.51,
+        "width_ratio_ci": [
+          1.08,
+          2.03
+        ]
+      },
+      "5": null
+    },
+    "n": 18,
+    "n_eff": 16.4,
+    "primary_horizon": 20,
+    "status": "ok",
+    "ticker": "DEMO",
+    "verdict": "wider"
+  }
+}

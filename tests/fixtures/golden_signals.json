@@ -1,0 +1,21 @@
+{
+  "DEMO": {
+    "ticker": "DEMO",
+    "accession_number": "0001-25-000001",
+    "filing_type": "10-Q",
+    "filed_at": "2025-02-19T21:05:00Z",
+    "period_end": "2024-12-31",
+    "signals": [
+      {
+        "category": "supply_chain",
+        "change_vs_prior": "unchanged",
+        "summary": "Supply constraints continued to limit shipments.",
+        "uncertainty_effect": "wider",
+        "evidence_quote": "Supply constraints continued to limit shipments of certain products during the quarter.",
+        "section": "MD&A"
+      }
+    ],
+    "overall_uncertainty": "wider",
+    "overall_rationale": "Cited supply signal."
+  }
+}
