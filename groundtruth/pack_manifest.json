@@ -1,0 +1,114 @@
+{
+  "pack_id": "gt-20261225-n15",
+  "seed": 20261225,
+  "n": 15,
+  "source": "../baserate-data/output/filings.jsonl",
+  "stratification": "ticker x form x era round-robin",
+  "filings": [
+    {
+      "accession": "0000019617-18-000206",
+      "ticker": "JPM",
+      "form": "10-Q",
+      "filed_at": "2018-10-31",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961718000206/corpq32018.htm"
+    },
+    {
+      "accession": "0000019617-19-000232",
+      "ticker": "JPM",
+      "form": "10-Q",
+      "filed_at": "2019-11-04",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961719000232/corpq32019.htm"
+    },
+    {
+      "accession": "0000019617-20-000257",
+      "ticker": "JPM",
+      "form": "10-K",
+      "filed_at": "2020-02-25",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961720000257/corp10k2019.htm"
+    },
+    {
+      "accession": "0000019617-21-000236",
+      "ticker": "JPM",
+      "form": "10-K",
+      "filed_at": "2021-02-23",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961721000236/jpm-20201231.htm"
+    },
+    {
+      "accession": "0000019617-22-000272",
+      "ticker": "JPM",
+      "form": "10-K",
+      "filed_at": "2022-02-22",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961722000272/jpm-20211231.htm"
+    },
+    {
+      "accession": "0000320193-19-000066",
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "filed_at": "2019-05-01",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000066/a10-qq220193302019.htm"
+    },
+    {
+      "accession": "0000320193-19-000076",
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "filed_at": "2019-07-31",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000076/a10-qq320196292019.htm"
+    },
+    {
+      "accession": "0000320193-20-000096",
+      "ticker": "AAPL",
+      "form": "10-K",
+      "filed_at": "2020-10-30",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm"
+    },
+    {
+      "accession": "0000320193-22-000108",
+      "ticker": "AAPL",
+      "form": "10-K",
+      "filed_at": "2022-10-28",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000108/aapl-20220924.htm"
+    },
+    {
+      "accession": "0001045810-23-000017",
+      "ticker": "NVDA",
+      "form": "10-K",
+      "filed_at": "2023-02-24",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm"
+    },
+    {
+      "accession": "0001045810-23-000175",
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "filed_at": "2023-08-28",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/nvda-20230730.htm"
+    },
+    {
+      "accession": "0001045810-24-000029",
+      "ticker": "NVDA",
+      "form": "10-K",
+      "filed_at": "2024-02-21",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm"
+    },
+    {
+      "accession": "0001045810-24-000264",
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "filed_at": "2024-08-28",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/nvda-20240728.htm"
+    },
+    {
+      "accession": "0001045810-25-000116",
+      "ticker": "NVDA",
+      "form": "10-Q",
+      "filed_at": "2025-05-28",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/nvda-20250427.htm"
+    },
+    {
+      "accession": "0001628280-16-017809",
+      "ticker": "AAPL",
+      "form": "10-Q",
+      "filed_at": "2016-07-27",
+      "edgar_url": "https://www.sec.gov/Archives/edgar/data/320193/000162828016017809/a10-qq320166252016.htm"
+    }
+  ]
+}
