@@ -24,11 +24,13 @@ Token Factory is not required.
 > 2026-11-03; EDGAR-linked, verbatim quotes) selected by
 > `scripts/build_pilot_signals.py` from an offline **mock keyword pilot** —
 > labelled `mock_keyword_pilot` in data and UI. No Nebius inference has run
-> yet. Analogues are real same-ticker prior-filing events
-> (`scripts/build_real_analogues.py`) matched by ticker/form/volatility
-> only, not filing content: NVDA (n=29, 20d width ratio 0.9908), AAPL
-> (n=37, 1.0498) and JPM (n=29, 1.1387) all "no clear change" (width
-> tested; paginated EDGAR history, 44 filings/ticker back to 2016).
+> yet. Analogues (phase 18, `src/baserate/phase18_analogues63.py`) are real
+> same-ticker prior-filing events for all 63 tickers, matched by filing
+> form + volatility only, not filing content, era-normalised width
+> ratios with shrinkage + bootstrap CIs: 61 width-tested (55 no clear
+> change, 5 wider, 1 narrower at 20d; median ratio 1.002), TKO
+> exploratory and XOM insufficient (thin histories, no verdict).
+> NVDA/AAPL/JPM all "no clear change".
 > Sample fixtures (`DEMO`) remain in `tests/` only.
 
 ## Quick start
