@@ -7,7 +7,9 @@ Design constraints (decided 25 Dec 2026, Jinansh + Shaurya):
   Token Factory is excluded (its billing requires a card).
 - Credits are small ($25/member, non-transferable, 90-day expiry), so
   extraction is an offline *batch* job with hard cost guardrails, cached
-  by accession + model + prompt_version + schema_version. Never re-extract.
+  by accession + section + model + prompt_version + schema_version.
+  Never re-extract the same section; different sections of one filing
+  (e.g. MD&A vs Risk Factors) are distinct extractions.
 - Every extraction must pass baserate.validator before it
   can reach the frontend: verbatim cited quotes, max 5 signals, no
   buy/sell/directional language. This stub produces validator-shaped output
@@ -161,7 +163,9 @@ class ExtractionRequest:
     period_end: str | None = None
 
     def cache_key(self, model: str) -> str:
-        # Section in key: MD&A vs Risk Factors are distinct extractions.
+        # Section is part of the key: MD&A and Risk Factors from the same
+        # filing have different excerpts/quotes, so serving one section's
+        # cached extraction for the other fails citation validation.
         raw = "|".join([self.accession_number, self.section, model,
                         PROMPT_VERSION, SCHEMA_VERSION])
         return hashlib.sha256(raw.encode()).hexdigest()[:24]
@@ -219,10 +223,25 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_prompt(req: ExtractionRequest) -> list[dict]:
+def build_prompt(req: ExtractionRequest, repair_errors: list[str] | None = None,
+                 previous_extraction: dict | None = None) -> list[dict]:
     user = (f"Ticker: {req.ticker}\nAccession: {req.accession_number}\n"
             f"Filing type: {req.filing_type}\nFiled at: {req.filed_at}\n"
             f"Section: {req.section}\n\nExcerpt:\n{req.excerpt}")
+    if repair_errors:
+        # One repair retry only (proof harness enforces the count): give the
+        # model the validator's exact errors + its previous output, and
+        # forbid inventing replacement content. Quotes must stay verbatim.
+        user += ("\n\nYour previous extraction FAILED validation with these "
+                 "errors:\n- " + "\n- ".join(str(e) for e in repair_errors) +
+                 "\nReturn a corrected extraction in the same JSON schema. "
+                 "Fix only what the errors name; every evidence_quote must "
+                 "still appear verbatim in the excerpt above; do not invent "
+                 "signals, numbers, or quotes to replace rejected ones -- "
+                 "drop a signal instead if it cannot be cited verbatim.")
+        if previous_extraction is not None:
+            user += ("\n\nPrevious extraction:\n"
+                     + json.dumps(previous_extraction, sort_keys=True))
     return [{"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user}]
 
@@ -347,9 +366,30 @@ class NebiusClient:
                 "rows": rows}
 
     # -- extraction ---------------------------------------------------------
-    def extract_one(self, req: ExtractionRequest) -> ExtractionResult:
-        results = self.extract_batch([req])
-        return results[0]
+    def extract_one(self, req: ExtractionRequest,
+                    repair_errors: list[str] | None = None,
+                    previous_extraction: dict | None = None,
+                    force_refresh: bool = False) -> ExtractionResult:
+        """Extract one filing section.
+
+        repair_errors/previous_extraction: validator-repair retry -- the
+        errors are appended to the prompt. A repair retry must pass
+        force_refresh=True, otherwise the (invalid) first result would be
+        served from cache and the model would never see the errors.
+        """
+        if repair_errors and not force_refresh:
+            raise ValueError("repair retry requires force_refresh=True "
+                             "(cached invalid result would be re-served)")
+        # Batch-cap guard for this single request (uncached work only).
+        if force_refresh or req.cache_key(self.config.model) not in self._cache:
+            estimate = self.estimate_batch([req])
+            if estimate["estimated_total_usd"] > self.config.max_batch_usd:
+                raise BudgetExceeded(
+                    f"request estimate ${estimate['estimated_total_usd']:.4f} "
+                    f"exceeds max_batch_usd ${self.config.max_batch_usd:.2f}")
+        return self._extract(req, repair_errors=repair_errors,
+                             previous_extraction=previous_extraction,
+                             force_refresh=force_refresh)
 
     def extract_batch(self, requests: list[ExtractionRequest]) -> list[ExtractionResult]:
         if len(requests) > self.config.max_requests_per_batch:
@@ -364,9 +404,12 @@ class NebiusClient:
                 f"max_batch_usd ${self.config.max_batch_usd:.2f}; split or shrink excerpts")
         return [self._extract(req) for req in requests]
 
-    def _extract(self, req: ExtractionRequest) -> ExtractionResult:
+    def _extract(self, req: ExtractionRequest,
+                 repair_errors: list[str] | None = None,
+                 previous_extraction: dict | None = None,
+                 force_refresh: bool = False) -> ExtractionResult:
         key = req.cache_key(self.config.model)
-        if key in self._cache:  # never re-extract: cached, free
+        if key in self._cache and not force_refresh:  # never re-extract: cached, free
             cached = self._cache[key]
             return ExtractionResult(**{**cached.__dict__, "from_cache": True})
         in_tok, out_tok, cost = self.estimate_request(req)
@@ -389,7 +432,9 @@ class NebiusClient:
             return ExtractionResult(status="skipped_budget", detail=str(exc), **base)
         try:
             extraction = (mock_extract(req) if self.config.mode == "mock"
-                          else self._live_extract(req))
+                          else self._live_extract(
+                              req, repair_errors=repair_errors,
+                              previous_extraction=previous_extraction))
         except Exception as exc:  # one bad filing must not kill the batch
             return ExtractionResult(status="error", detail=f"{type(exc).__name__}: {exc}", **base)
         status = ("insufficient_evidence"
@@ -399,8 +444,12 @@ class NebiusClient:
         self._cache[key] = result
         return result
 
-    def _live_extract(self, req: ExtractionRequest) -> dict:
-        payload = {"model": self.config.model, "messages": build_prompt(req),
+    def _live_extract(self, req: ExtractionRequest,
+                      repair_errors: list[str] | None = None,
+                      previous_extraction: dict | None = None) -> dict:
+        payload = {"model": self.config.model,
+                   "messages": build_prompt(req, repair_errors=repair_errors,
+                                            previous_extraction=previous_extraction),
                    "max_tokens": self.config.max_output_tokens, "temperature": 0}
         headers = {"Authorization": f"Bearer {self.config.api_key}",
                    "Content-Type": "application/json"}
