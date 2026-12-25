@@ -249,6 +249,15 @@ def targeted_excerpt(section_text: str, tier: str = "historical") -> dict:
         if used + cost > cap:
             continue
         chosen[i] = s; used += cost
+    # estimate_tokens is not additive across the join (per-sentence
+    # rounding), so a selection that fits sentence-by-sentence can
+    # land 1-2 tokens over cap joined (phase 21: 4 rejected_oversize
+    # at 3001-3002 vs the 3000 cap). Trim lowest-ranked sentences
+    # until the joined excerpt itself fits; the cap is unchanged.
+    rank_of = {t[0]: n for n, t in enumerate(ranked)}
+    while chosen and estimate_tokens(
+            " ".join(chosen[i] for i in sorted(chosen))) > cap:
+        del chosen[max(chosen, key=lambda i: rank_of[i])]
     excerpt = " ".join(chosen[i] for i in sorted(chosen))
     return {"excerpt": excerpt, "estimated_tokens": estimate_tokens(excerpt),
             "cap_tokens": cap, "sentences_kept": len(chosen),

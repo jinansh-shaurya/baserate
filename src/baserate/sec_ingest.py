@@ -303,6 +303,8 @@ def html_to_text(raw: str) -> str:
 def normalize_text(raw: str) -> str:
     text = html_to_text(raw)
     text = html.unescape(text)
+    text = re.sub(r"[\u2000-\u200a\u202f\u205f\u3000]", " ", text)
+    text = re.sub(r"[\ufeff\u200b-\u200d]", "", text)
     text = (text.replace("\u2019", "'").replace("\u2018", "'")
                 .replace("\u201c", '"').replace("\u201d", '"')
                 .replace("\u00a0", " ").replace("\r\n", "\n").replace("\r", "\n"))
@@ -326,12 +328,28 @@ def normalize_text(raw: str) -> str:
 #   ICE  "ITEM 1(A). RISK FACTORS"
 #   MCD  "ITEM 1A. Risk Factors and Cautionary Statement Regarding
 #        Forward-Looking Statements"
-_ITEM = r"(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*[.\-—:)]\s*)?"
+# Phase-23 variants from the 2,000-filing phase-21 sample (49
+# section_missing): en-dash / pipe / slash / missing item separators
+# ("Item 2 \u2013 ...", "ITEM 2 | ...", "ITEM 1A RISK FACTORS",
+# "ITEM 2Management's..."), "Part I. Item 2." prefixes, "&" for AND,
+# THE/CONSOLIDATED before FINANCIAL, comma before AND RESULTS,
+# singular RESULT/OPERATION, truncated "...AND RESULTS", long
+# "(dollars in millions, except ...)" parentheticals, period suffixes
+# ("...for the Three and Six Month Periods Ended ..."), glued
+# "Risk FactorsNot applicable(a)", and heading + dash + prose on one
+# line ("Item 1A. Risk Factors \u2014 There are a number of ...").
+_SEP = r"[.\-\u2013\u2014:)|/]"
+_ITEM = (r"(?:PART\s+(?:I{1,3}|IV|V)\s*" + _SEP + r"?\s*)?"
+         r"(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*"
+         + _SEP + r"?\s*)?")
 _MDna_TITLE = (
-    r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+AND\s+ANALYSIS"
-    r"(?:\s+OF\s+(?:FINANCIAL\s+CONDITION\s+AND\s+RESULTS\s+OF\s+OPERATIONS"
-    r"|RESULTS\s+OF\s+OPERATIONS\s+AND\s+FINANCIAL\s+CONDITION))?"
-    r"(?:\s*\([^)\n]{1,40}\))?(?:\s+FORWARD-LOOKING\s+STATEMENTS)?"
+    r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+(?:AND|&)\s+ANALYSIS"
+    r"(?:\s+OF\s+(?:(?:THE|CONSOLIDATED)\s+)?"
+    r"(?:FINANCIAL\s+CONDITION,?\s+AND\s+RESULTS?\s+OF\s+OPERATIONS?"
+    r"|RESULTS?\s+OF\s+OPERATIONS?\s+AND\s+FINANCIAL\s+CONDITION"
+    r"|FINANCIAL\s+CONDITION\s+AND\s+RESULTS?))?"
+    r"(?:\s+FOR\s+THE\s+[^.\n]{1,90})?"
+    r"(?:\s*\([^)\n]{1,120}\))?(?:\s+FORWARD-LOOKING\s+STATEMENTS)?"
 )
 _MDna_HEADING = re.compile(
     r"^[ \t]*" + _ITEM + _MDna_TITLE + r"[ \t]*\.?[ \t]*$",
@@ -339,8 +357,8 @@ _MDna_HEADING = re.compile(
 )
 # ITEM number alone on its line, title on the next (WFC TOC style).
 _MDna_HEADING_SPLIT = re.compile(
-    r"^[ \t]*ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*\n[ \t]*" + _MDna_TITLE
-    + r"[ \t]*\.?[ \t]*$",
+    r"^[ \t]*ITEM\s+\d+[A-Z]?\s*" + _SEP + r"?\s*\n[ \t]*"
+    + _MDna_TITLE + r"[ \t]*\.?[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
 # Bank alias: WFC's MD&A body is headed only "Financial Review" (the TOC
@@ -355,19 +373,27 @@ _RISK_HEADING = re.compile(
     r"(?:\s+AND\s+CAUTIONARY\s+STATEMENT"
     r"(?:\s+REGARDING\s+FORWARD-LOOKING\s+STATEMENTS"
     r"|\s+ABOUT\s+FORWARD-LOOKING\s+INFORMATION)?)?"
-    r"(?:\s*\([^)\n]{1,40}\))?[ \t]*\.?[ \t]*$",
+    r"(?:\s*NOT\s+APPLICABLE)?"
+    r"(?:\s*\([^)\n]{1,40}\))?"
+    # Heading + dash + prose on one line: consume the dash only, the
+    # prose remainder is the section body.
+    r"(?:[ \t]*[\u2014\u2013-][ \t]+(?=(?-i:[A-Z]))|[ \t]*\.?[ \t]*$)",
     re.IGNORECASE | re.MULTILINE,
 )
-# Any following ITEM / PART heading ends a section.
+# Any following ITEM / PART heading ends a section. The lookahead
+# rejects prose cross-references at line start ("Item 1A. of our
+# Annual Report ...", DGX) while keeping glued/no-separator headings
+# ("ITEM 8 FINANCIAL STATEMENTS", "Item 2.Unregistered Sales").
 _BOUNDARY = re.compile(
-    r"^[ \t]*(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*[.\-—:)]"
+    r"^[ \t]*(?:ITEM\s+\d+(?:\s*\(\s*[A-Z]\s*\)|[A-Z])?\s*"
+    + _SEP + r"?\s*(?=\n|$|(?-i:[A-Z0-9\"'(]))"
     r"|PART\s+(?:I{1,3}|IV|V)\b)",
     re.IGNORECASE | re.MULTILINE,
 )
 
 _RISK_HEADING_SPLIT = re.compile(
-    r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*[.\-—:)]\s*\n[ \t]*"
-    r"RISK\s+FACTORS[ \t]*\.?[ \t]*$",
+    r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*" + _SEP
+    + r"?\s*\n[ \t]*RISK\s+FACTORS[ \t]*\.?[ \t]*$",
     re.IGNORECASE | re.MULTILINE,
 )
 _SECTION_PATTERNS = {
@@ -389,11 +415,17 @@ def _is_toc_like(body: str) -> bool:
     lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
     if len(lines) < 4:
         return False
+    # A real short section (no-material-change / incorporated-by-
+    # reference prose) contains a prose line; a contents fragment
+    # never does. Phase 21 lost ECL/DE/ROL/GEV short Risk Factors
+    # bodies to the short-line ratio alone.
+    if any(len(ln.split()) >= 15 for ln in lines):
+        return False
     short = sum(1 for ln in lines if len(ln.split()) <= 4)
     return short / len(lines) >= 0.6
 
 
-def _candidates(text: str, patterns) -> list[dict]:
+def _candidates(text: str, patterns, own_items=()) -> list[dict]:
     out, seen_starts = [], set()
     for pattern in patterns:
         for match in pattern.finditer(text):
@@ -401,8 +433,22 @@ def _candidates(text: str, patterns) -> list[dict]:
                 continue
             seen_starts.add(match.start())
             body_start = match.end()
-            boundary = _BOUNDARY.search(text, body_start)
-            body_end = boundary.start() if boundary else len(text)
+            body_end = len(text)
+            for boundary in _BOUNDARY.finditer(text, body_start):
+                # A repeated own-item line is a running head / in-
+                # section subheading ("ITEM 2 | Use of Non-GAAP
+                # Measures" inside AIG's MD&A), not the next item;
+                # the real next item has a different number and
+                # intervenes before any same-numbered later part.
+                item = _BOUNDARY_ITEM.match(
+                    text[boundary.start():boundary.start() + 40])
+                if item:
+                    number = (item.group(1)
+                              + (item.group(2) or item.group(3) or ""))
+                    if number.upper() in own_items:
+                        continue
+                body_end = boundary.start()
+                break
             body = text[body_start:body_end].strip()
             if len(body) < 40 or _is_toc_like(body):
                 continue
@@ -416,14 +462,17 @@ def _candidates(text: str, patterns) -> list[dict]:
     return out
 
 
-def _extract_one(text: str, patterns) -> Optional[dict]:
+_OWN_ITEMS = {"mdna": {"2", "7"}, "risk_factors": {"1A"}}
+
+
+def _extract_one(text: str, patterns, own_items=()) -> Optional[dict]:
     """Pick the heading occurrence with the longest body.
 
     Table-of-contents entries match the heading too, but their "body" up to
     the next ITEM line is a page number / a few lines (rejected as
     TOC-like), so the real section (longest body) wins.
     """
-    cands = _candidates(text, patterns)
+    cands = _candidates(text, patterns, own_items)
     return max(cands, key=lambda c: len(c["text"]), default=None)
 
 
@@ -433,11 +482,11 @@ def _extract_one(text: str, patterns) -> Optional[dict]:
 # changes, where Item 1A is omitted entirely)?
 _HEADING_LIKE = {
     "mdna": re.compile(
-        r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-—:)]\s*)?"
-        r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+AND\s+ANALYSIS\b",
+        r"^[ \t]*(?:ITEM\s+\d+[A-Z]?\s*[.\-–—:)|/]?\s*)?"
+        r"(?:COMBINED\s+)?MANAGEMENT'?S\s+DISCUSSION\s+(?:AND|&)\s+ANALYSIS\b",
         re.IGNORECASE | re.MULTILINE),
     "risk_factors": re.compile(
-        r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*[.\-—:)]",
+        r"^[ \t]*ITEM\s+1\s*(?:\(\s*A\s*\)|A)\s*[.\-–—:)|/]?\s",
         re.IGNORECASE | re.MULTILINE),
 }
 
@@ -469,7 +518,7 @@ _EXPECTED_ITEMS = {
     "risk_factors": ({"1A"}, {"1B", "2"}),
 }
 _BOUNDARY_ITEM = re.compile(
-    r"^[ \t]*ITEM\s+(\d+)\s*(?:\(\s*([A-Z])\s*\)|([A-Z]))?\s*[.\-—:)]",
+    r"^[ \t]*ITEM\s+(\d+)\s*(?:\(\s*([A-Z])\s*\)|([A-Z]))?\s*[.\-–—:)|/]?",
     re.IGNORECASE | re.MULTILINE)
 
 
@@ -534,7 +583,7 @@ def extract_sections(raw_text: str) -> dict:
     never fabricated.
     """
     text = normalize_text(raw_text)
-    sections = {name: _extract_one(text, patterns)
+    sections = {name: _extract_one(text, patterns, _OWN_ITEMS[name])
                 for name, patterns in _SECTION_PATTERNS.items()}
     for name in sections:
         # Only when nothing was found: a short real section (e.g. JPM
@@ -546,7 +595,7 @@ def extract_sections(raw_text: str) -> dict:
                 sections[name] = extended
     mdna = sections["mdna"]
     if mdna is None or len(mdna["text"]) < 1000:
-        alias = _extract_one(text, (_MDna_ALIAS,))
+        alias = _extract_one(text, (_MDna_ALIAS,), _OWN_ITEMS["mdna"])
         if alias is not None and len(alias["text"]) >= 5000 and (
                 mdna is None or len(alias["text"]) > len(mdna["text"])):
             sections["mdna"] = alias
