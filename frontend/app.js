@@ -16,6 +16,7 @@ function render(t){
   const analogues = t.analogues.map(a=>`<article class="analogue"><strong>${esc(a.date)}</strong><p>${esc(a.label)}</p><p>Next 20 days: <strong>${fmt(a.outcome20)}</strong><br>Typical was ${Number(a.typical).toFixed(1)}%</p></article>`).join("");
   const methodBadge = t.sampleSignals ? '<span class="badge">Sample filing signals</span>'
     : t.extractionMethod === "mock_keyword_pilot" ? '<span class="badge">Real filing · mock extraction pilot (not Nebius)</span>'
+    : t.extractionMethod === "mock_keyword_pipeline" ? '<span class="badge">Real filing · mock keyword pipeline (not Nebius)</span>'
     : t.extractionMethod ? `<span class="badge">Extraction: ${esc(t.extractionMethod)}</span>` : "";
   const filingNote = t.filing && t.filing.extractionNote ? `<p class="disclaimer">${esc(t.filing.extractionNote)}</p>` : "";
   const emptySignals = t.signals.length ? "" : `<p>${t.quarantined
@@ -43,9 +44,11 @@ function render(t){
 function lookup(raw){
   const key=String(raw||"").trim().toUpperCase();
   if(!key) return;
-  const t=DATA.tickers[key];
-  if(!t){ errorEl.textContent="Demo covers "+Object.keys(DATA.tickers).join(", ")+". The full version covers S&P 500 companies."; return; }
-  q.value=key; render(t);
+  let t=DATA.tickers[key];
+  if(!t){ const hits=Object.values(DATA.tickers).filter(x=>x.name.toUpperCase().includes(key));
+    if(hits.length===1) t=hits[0]; }
+  if(!t){ errorEl.textContent="Demo covers "+Object.keys(DATA.tickers).length+" tickers (search by ticker or company name, e.g. NVDA or Nvidia). The full version covers S&P 500 companies."; return; }
+  q.value=t.ticker; render(t);
 }
 
 fetch("data.json").then(r=>{if(!r.ok)throw new Error("data.json "+r.status);return r.json();}).then(data=>{
@@ -53,8 +56,9 @@ fetch("data.json").then(r=>{if(!r.ok)throw new Error("data.json "+r.status);retu
   const list=document.getElementById("tickers");
   Object.values(data.tickers).forEach(t=>{
     const o=document.createElement("option"); o.value=t.ticker; o.label=t.name; list.appendChild(o);
-    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t.ticker;
-    b.addEventListener("click",()=>lookup(t.ticker)); chips.appendChild(b);
+    if(["NVDA","AAPL","JPM","XOM","CRWD","BF.B"].includes(t.ticker)){
+      const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t.ticker;
+      b.addEventListener("click",()=>lookup(t.ticker)); chips.appendChild(b); }
   });
   lookup(data.tickers.NVDA ? "NVDA" : Object.keys(data.tickers)[0]);
 }).catch(()=>{ errorEl.textContent="Could not load data.json — serve this folder over http (e.g. python3 -m http.server)."; });
