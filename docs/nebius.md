@@ -15,7 +15,15 @@ Token Factory is excluded: its billing requires a card with auto-charge.
 
 - `nebius_client.py` — stdlib-only client: env config, mock + live modes,
   batch extraction, cache, cost guardrails, CLI demo.
-- `test_nebius_client.py` — offline unittest suite (no network, no secrets).
+- `proof_harness.py` — Jan 3 proof job: manifest batch extraction,
+  persistent ledger/resume, validator gate with <=1 repair retry,
+  $2.50 spend cap, shutdown verification, live preflight stop rules.
+- `extraction_pipeline.py` — 500-filing validation sample -> sections ->
+  targeted excerpt -> mock extraction -> validator gate -> report.
+- `test_nebius_client.py`, `test_proof_harness.py`,
+  `test_extraction_pipeline.py` — offline unittests (no network/secrets).
+- Deploy: `Dockerfile` / `docker-compose.yml` / `docs/deploy.md`
+  (static demo + run-to-completion batch, scale-to-zero).
 - `.env.example` — placeholder config. Copy to `.env` locally; never commit `.env`.
 
 ## Modes
@@ -83,7 +91,7 @@ empty placeholders. Never commit API keys, credit codes, or `.env`.
 
 ```bash
 python3 nebius_client.py                 # mock demo: config, estimate, extraction
-python3 -m unittest test_nebius_client -v
+PYTHONPATH=src python3 -m unittest tests.test_nebius_client tests.test_proof_harness -v
 ```
 
 ## Next steps
