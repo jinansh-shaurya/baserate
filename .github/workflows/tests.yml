@@ -1,0 +1,29 @@
+name: tests
+
+# Offline suite only: stdlib unittest + frontend data QA. No network,
+# no secrets, no Nebius calls. Mock extraction is the default everywhere.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run full offline test suite
+        run: ./run_tests.sh
