@@ -1,0 +1,790 @@
+{
+  "asOf": "2026-12-24",
+  "disclaimer": "Historical ranges, not a forecast. Not financial advice.",
+  "priceSource": "Yahoo Finance chart API adjusted close, 10y daily (unofficial free source \u2014 licence/terms check needed before submission); Stooq was bot-checked",
+  "tickers": {
+    "AAPL": {
+      "analogueMeta": {
+        "composition": {
+          "same_ticker": 37
+        },
+        "distinctDates": 37,
+        "distinctTickers": 1,
+        "medianAbsMove": 6.1,
+        "method": "filing_event_vol_only_no_signal_matching",
+        "methodNote": "Matching is by same ticker, filing form and volatility regime only -- historical filing content/signals were not extracted, so this is not signal/content similarity.",
+        "n": 37,
+        "nEff": 32.87,
+        "primaryHorizon": 20,
+        "status": "ok",
+        "typical": 5.8,
+        "verdict": "no_clear_change",
+        "widthRatio": 1.0498,
+        "widthRatioCi": [
+          0.7577,
+          1.3027
+        ]
+      },
+      "analogueSummary": "In 37 similar cases (effective sample 32.87) (37 same ticker): median 20-day move \u00b16.1% vs typical \u00b15.8% (width ratio 1.0498, 95% CI 0.7577\u20131.3027). Matching is by ticker, filing form and volatility regime only \u2014 not by filing content (historical filing signals not yet extracted).",
+      "analogues": [
+        {
+          "accession": "0000320193-23-000106",
+          "date": "Nov 2023",
+          "distance": 0.0034,
+          "filed": "2023-11-03",
+          "label": "10-K \u00b7 same filing type (10-K); similar volatility percentile",
+          "outcome20": 7.4,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-K)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 1,
+          "typical": 5.8
+        },
+        {
+          "accession": "0000320193-21-000105",
+          "date": "Oct 2021",
+          "distance": 0.051,
+          "filed": "2021-10-29",
+          "label": "10-K \u00b7 same filing type (10-K); similar volatility percentile",
+          "outcome20": 7.1,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-K)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 1,
+          "typical": 5.8
+        },
+        {
+          "accession": "0000320193-24-000123",
+          "date": "Nov 2024",
+          "distance": 0.0635,
+          "filed": "2024-11-01",
+          "label": "10-K \u00b7 same filing type (10-K); similar volatility percentile",
+          "outcome20": 7.6,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-K)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 1,
+          "typical": 5.8
+        },
+        {
+          "accession": "0000320193-19-000119",
+          "date": "Oct 2019",
+          "distance": 0.1305,
+          "filed": "2019-10-31",
+          "label": "10-K \u00b7 same filing type (10-K)",
+          "outcome20": 7.8,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-K)"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 1,
+          "typical": 5.8
+        },
+        {
+          "accession": "0000320193-25-000079",
+          "date": "Oct 2025",
+          "distance": 0.1852,
+          "filed": "2025-10-31",
+          "label": "10-K \u00b7 same filing type (10-K)",
+          "outcome20": 4.8,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-K)"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 1,
+          "typical": 5.8
+        },
+        {
+          "accession": "0000320193-26-000006",
+          "date": "Jan 2026",
+          "distance": 0.249,
+          "filed": "2026-01-30",
+          "label": "10-Q \u00b7 same ticker",
+          "outcome20": 2.1,
+          "reasons": [
+            "same ticker"
+          ],
+          "signals": [],
+          "ticker": "AAPL",
+          "tier": 2,
+          "typical": 5.8
+        }
+      ],
+      "asOf": "2026-12-24",
+      "extractionMethod": "mock_keyword_pilot",
+      "filing": {
+        "accession": "0000320193-26-000026",
+        "badge": "10-K \u00b7 filed 3 Nov 2026",
+        "cik": 320193,
+        "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "edgarUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+        "extractionMethod": "mock_keyword_pilot",
+        "extractionNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "filed": "2026-11-03",
+        "periodEnd": "2026-09-26",
+        "type": "10-K"
+      },
+      "filingSignal": "insufficient_evidence",
+      "filingVerdict": "No clear change",
+      "lastClose": 345.67,
+      "nDisclosure": "n counts overlapping windows, not independent observations.",
+      "name": "Apple Inc.",
+      "priceFirstDate": "2016-12-27",
+      "priceLastDate": "2026-12-24",
+      "priceRowsUsed": 2513,
+      "priceSource": "Yahoo Finance chart API adjusted close, 10y daily (unofficial free source \u2014 licence/terms check needed before submission); Stooq was bot-checked",
+      "ranges": [
+        {
+          "days": 1,
+          "max": 15.3,
+          "mean": 0.1,
+          "middleHalf": [
+            -0.7,
+            1.0
+          ],
+          "min": -12.9,
+          "n": 2512,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -1.9,
+          "p25": -0.7,
+          "p50": 0.1,
+          "p75": 1.0,
+          "p90": 2.1,
+          "stdev": 1.8,
+          "typical": 0.9
+        },
+        {
+          "days": 5,
+          "max": 18.4,
+          "mean": 0.6,
+          "middleHalf": [
+            -1.6,
+            2.8
+          ],
+          "min": -22.7,
+          "n": 2508,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -4.2,
+          "p25": -1.6,
+          "p50": 0.8,
+          "p75": 2.8,
+          "p90": 5.1,
+          "stdev": 3.9,
+          "typical": 2.3
+        },
+        {
+          "days": 20,
+          "max": 34.5,
+          "mean": 2.4,
+          "middleHalf": [
+            -2.6,
+            7.9
+          ],
+          "min": -26.8,
+          "n": 2493,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -7.8,
+          "p25": -2.6,
+          "p50": 2.7,
+          "p75": 7.9,
+          "p90": 11.9,
+          "stdev": 7.8,
+          "typical": 5.8
+        }
+      ],
+      "sampleSignals": false,
+      "sector": "Information Technology",
+      "signals": [
+        {
+          "accession": "0000320193-26-000026",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-K",
+          "quote": "The Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage.",
+          "section": "MD&A",
+          "summary": "Apple reports supply constraints and rising costs from industry-wide supply-demand imbalances for advanced semiconductors, memory and storage."
+        },
+        {
+          "accession": "0000320193-26-000026",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-K",
+          "quote": "Separately, on February 20, 2026, the Supreme Court issued a ruling striking down certain tariffs previously imposed under the International Emergency Economic Powers Act of 1977.",
+          "section": "MD&A",
+          "summary": "On February 20, 2026, the Supreme Court struck down certain tariffs previously imposed under the International Emergency Economic Powers Act of 1977."
+        },
+        {
+          "accession": "0000320193-26-000026",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-K",
+          "quote": "Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.",
+          "section": "MD&A",
+          "summary": "Products gross margin and percentage were higher in 2026 than 2025, mainly from product mix and tariff refunds, partly offset by higher memory costs."
+        },
+        {
+          "accession": "0000320193-26-000026",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-K",
+          "quote": "In April 2026, the Company announced a new share repurchase program of up to $100 billion and raised its quarterly dividend from $0.26 to $0.27 per share beginning in May 2026.",
+          "section": "MD&A",
+          "summary": "In April 2026 Apple announced a new share repurchase program of up to $100 billion and raised its quarterly dividend to $0.27 per share."
+        }
+      ],
+      "ticker": "AAPL",
+      "verdict": "Apple Inc. usually moves about 0.9% in a day and 5.8% in a month (typical = median absolute move; middle half of months -2.6% to +7.9%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "widthTested": true
+    },
+    "JPM": {
+      "analogueMeta": {
+        "composition": {
+          "same_ticker": 29
+        },
+        "distinctDates": 29,
+        "distinctTickers": 1,
+        "medianAbsMove": 5.0,
+        "method": "filing_event_vol_only_no_signal_matching",
+        "methodNote": "Matching is by same ticker, filing form and volatility regime only -- historical filing content/signals were not extracted, so this is not signal/content similarity.",
+        "n": 29,
+        "nEff": 27.26,
+        "primaryHorizon": 20,
+        "status": "ok",
+        "typical": 4.4,
+        "verdict": "no_clear_change",
+        "widthRatio": 1.1387,
+        "widthRatioCi": [
+          0.4861,
+          1.4659
+        ]
+      },
+      "analogueSummary": "In 29 similar cases (effective sample 27.26) (29 same ticker): median 20-day move \u00b15.0% vs typical \u00b14.4% (width ratio 1.1387, 95% CI 0.4861\u20131.4659). Matching is by ticker, filing form and volatility regime only \u2014 not by filing content (historical filing signals not yet extracted).",
+      "analogues": [
+        {
+          "accession": "0000019617-25-000615",
+          "date": "Aug 2025",
+          "distance": 0.0355,
+          "filed": "2025-08-05",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": 2.8,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        },
+        {
+          "accession": "0000019617-23-000432",
+          "date": "Aug 2023",
+          "distance": 0.0598,
+          "filed": "2023-08-03",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": -6.4,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        },
+        {
+          "accession": "0000019617-17-000552",
+          "date": "Nov 2017",
+          "distance": 0.0938,
+          "filed": "2017-11-01",
+          "label": "10-Q \u00b7 same filing type (10-Q)",
+          "outcome20": 3.6,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        },
+        {
+          "accession": "0000019617-23-000524",
+          "date": "Nov 2023",
+          "distance": 0.099,
+          "filed": "2023-11-01",
+          "label": "10-Q \u00b7 same filing type (10-Q)",
+          "outcome20": 12.3,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        },
+        {
+          "accession": "0001628280-26-029344",
+          "date": "May 2026",
+          "distance": 0.1345,
+          "filed": "2026-05-01",
+          "label": "10-Q \u00b7 same filing type (10-Q)",
+          "outcome20": -5.1,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        },
+        {
+          "accession": "0000019617-21-000292",
+          "date": "May 2021",
+          "distance": 0.1523,
+          "filed": "2021-05-04",
+          "label": "10-Q \u00b7 same filing type (10-Q)",
+          "outcome20": 6.8,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)"
+          ],
+          "signals": [],
+          "ticker": "JPM",
+          "tier": 1,
+          "typical": 4.4
+        }
+      ],
+      "asOf": "2026-12-24",
+      "extractionMethod": "mock_keyword_pilot",
+      "filing": {
+        "accession": "0001628280-26-069523",
+        "badge": "10-Q \u00b7 filed 3 Nov 2026",
+        "cik": 19617,
+        "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "edgarUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.html",
+        "extractionMethod": "mock_keyword_pilot",
+        "extractionNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "filed": "2026-11-03",
+        "periodEnd": "2026-09-30",
+        "type": "10-Q"
+      },
+      "filingSignal": "insufficient_evidence",
+      "filingVerdict": "No clear change",
+      "lastClose": 311.5,
+      "nDisclosure": "n counts overlapping windows, not independent observations.",
+      "name": "JPMorgan Chase",
+      "priceFirstDate": "2016-12-27",
+      "priceLastDate": "2026-12-24",
+      "priceRowsUsed": 2513,
+      "priceSource": "Yahoo Finance chart API adjusted close, 10y daily (unofficial free source \u2014 licence/terms check needed before submission); Stooq was bot-checked",
+      "ranges": [
+        {
+          "days": 1,
+          "max": 18.0,
+          "mean": 0.1,
+          "middleHalf": [
+            -0.7,
+            0.9
+          ],
+          "min": -15.0,
+          "n": 2512,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -1.7,
+          "p25": -0.7,
+          "p50": 0.1,
+          "p75": 0.9,
+          "p90": 1.8,
+          "stdev": 1.7,
+          "typical": 0.8
+        },
+        {
+          "days": 5,
+          "max": 18.6,
+          "mean": 0.4,
+          "middleHalf": [
+            -1.5,
+            2.4
+          ],
+          "min": -23.1,
+          "n": 2508,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -3.7,
+          "p25": -1.5,
+          "p50": 0.5,
+          "p75": 2.4,
+          "p90": 4.3,
+          "stdev": 3.6,
+          "typical": 2.0
+        },
+        {
+          "days": 20,
+          "max": 28.9,
+          "mean": 1.5,
+          "middleHalf": [
+            -2.5,
+            5.8
+          ],
+          "min": -40.2,
+          "n": 2493,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -6.3,
+          "p25": -2.5,
+          "p50": 1.5,
+          "p75": 5.8,
+          "p90": 9.5,
+          "stdev": 6.9,
+          "typical": 4.4
+        }
+      ],
+      "sampleSignals": false,
+      "sector": "Financials",
+      "signals": [
+        {
+          "accession": "0001628280-26-069523",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-Q",
+          "quote": "Management expects net interest income to be approximately $106.2 billion and net interest income excluding Markets to be approximately $97.2 billion, market dependent.",
+          "section": "MD&A",
+          "summary": "Management expects net interest income of approximately $106.2 billion, or $97.2 billion excluding Markets, and notes this is market dependent."
+        },
+        {
+          "accession": "0001628280-26-069523",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-Q",
+          "quote": "The total allowance for credit losses was $32.0 billion at September 30, 2026.",
+          "section": "MD&A",
+          "summary": "The total allowance for credit losses was $32.0 billion at September 30, 2026."
+        },
+        {
+          "accession": "0001628280-26-069523",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-Q",
+          "quote": "Based on the Firm's understanding of the U.S. Basel III Re-Proposal, as applied to its positions as of December 31, 2025, the estimated impact would be an increase to the Firm's required CET1 capital of approximately 6%.",
+          "section": "MD&A",
+          "summary": "JPMorganChase estimates the U.S. Basel III Re-Proposal would increase its required CET1 capital by approximately 6%, based on December 31, 2025 positions."
+        },
+        {
+          "accession": "0001628280-26-069523",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/0001628280-26-069523-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-11-03",
+          "form": "10-Q",
+          "quote": "As of September 30, 2026, the Firm had eligible end-of-period High Quality Liquid Assets (\u201cHQLA\u201d) of approximately $947 billion and unencumbered marketable securities with a fair value of approximately $563 billion, resulting in approximately $1.5 trillion of liquidity sources.",
+          "section": "MD&A",
+          "summary": "At September 30, 2026, liquidity sources were approximately $1.5 trillion, including $947 billion of HQLA and $563 billion of unencumbered marketable securities."
+        }
+      ],
+      "ticker": "JPM",
+      "verdict": "JPMorgan Chase usually moves about 0.8% in a day and 4.4% in a month (typical = median absolute move; middle half of months -2.5% to +5.8%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "widthTested": true
+    },
+    "NVDA": {
+      "analogueMeta": {
+        "composition": {
+          "same_ticker": 29
+        },
+        "distinctDates": 29,
+        "distinctTickers": 1,
+        "medianAbsMove": 8.4,
+        "method": "filing_event_vol_only_no_signal_matching",
+        "methodNote": "Matching is by same ticker, filing form and volatility regime only -- historical filing content/signals were not extracted, so this is not signal/content similarity.",
+        "n": 29,
+        "nEff": 25.7,
+        "primaryHorizon": 20,
+        "status": "ok",
+        "typical": 8.5,
+        "verdict": "no_clear_change",
+        "widthRatio": 0.9908,
+        "widthRatioCi": [
+          0.7844,
+          1.2425
+        ]
+      },
+      "analogueSummary": "In 29 similar cases (effective sample 25.7) (29 same ticker): median 20-day move \u00b18.4% vs typical \u00b18.5% (width ratio 0.9908, 95% CI 0.7844\u20131.2425). Matching is by ticker, filing form and volatility regime only \u2014 not by filing content (historical filing signals not yet extracted).",
+      "analogues": [
+        {
+          "accession": "0001045810-18-000150",
+          "date": "Nov 2018",
+          "distance": 0.0026,
+          "filed": "2018-11-15",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": -29.0,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        },
+        {
+          "accession": "0001045810-17-000075",
+          "date": "May 2017",
+          "distance": 0.0044,
+          "filed": "2017-05-23",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": 16.4,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        },
+        {
+          "accession": "0001045810-23-000093",
+          "date": "May 2023",
+          "distance": 0.0132,
+          "filed": "2023-05-26",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": 7.5,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        },
+        {
+          "accession": "0001045810-22-000079",
+          "date": "May 2022",
+          "distance": 0.0221,
+          "filed": "2022-05-27",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": -15.0,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        },
+        {
+          "accession": "0001045810-22-000166",
+          "date": "Nov 2022",
+          "distance": 0.0617,
+          "filed": "2022-11-18",
+          "label": "10-Q \u00b7 same filing type (10-Q); similar volatility percentile",
+          "outcome20": 5.5,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)",
+            "similar volatility percentile"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        },
+        {
+          "accession": "0001045810-21-000163",
+          "date": "Nov 2021",
+          "distance": 0.0663,
+          "filed": "2021-11-22",
+          "label": "10-Q \u00b7 same filing type (10-Q)",
+          "outcome20": -9.0,
+          "reasons": [
+            "same ticker",
+            "same filing type (10-Q)"
+          ],
+          "signals": [],
+          "ticker": "NVDA",
+          "tier": 1,
+          "typical": 8.5
+        }
+      ],
+      "asOf": "2026-12-24",
+      "extractionMethod": "mock_keyword_pilot",
+      "filing": {
+        "accession": "0001045810-26-000101",
+        "badge": "10-Q \u00b7 filed 9 Dec 2026",
+        "cik": 1045810,
+        "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "edgarUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+        "extractionMethod": "mock_keyword_pilot",
+        "extractionNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+        "filed": "2026-12-09",
+        "periodEnd": "2026-10-25",
+        "type": "10-Q"
+      },
+      "filingSignal": "insufficient_evidence",
+      "filingVerdict": "No clear change",
+      "lastClose": 141.83,
+      "nDisclosure": "n counts overlapping windows, not independent observations.",
+      "name": "Nvidia",
+      "priceFirstDate": "2016-12-27",
+      "priceLastDate": "2026-12-24",
+      "priceRowsUsed": 2513,
+      "priceSource": "Yahoo Finance chart API adjusted close, 10y daily (unofficial free source \u2014 licence/terms check needed before submission); Stooq was bot-checked",
+      "ranges": [
+        {
+          "days": 1,
+          "max": 31.5,
+          "mean": 0.2,
+          "middleHalf": [
+            -1.5,
+            1.9
+          ],
+          "min": -18.8,
+          "n": 2512,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -3.4,
+          "p25": -1.5,
+          "p50": 0.2,
+          "p75": 1.9,
+          "p90": 3.7,
+          "stdev": 3.2,
+          "typical": 1.7
+        },
+        {
+          "days": 5,
+          "max": 32.9,
+          "mean": 1.0,
+          "middleHalf": [
+            -3.0,
+            4.9
+          ],
+          "min": -28.4,
+          "n": 2508,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -7.2,
+          "p25": -3.0,
+          "p50": 1.1,
+          "p75": 4.9,
+          "p90": 9.0,
+          "stdev": 6.7,
+          "typical": 4.1
+        },
+        {
+          "days": 20,
+          "max": 48.8,
+          "mean": 4.2,
+          "middleHalf": [
+            -4.1,
+            12.1
+          ],
+          "min": -40.5,
+          "n": 2493,
+          "nNote": "n counts overlapping windows, not independent observations.",
+          "overlapping": true,
+          "p10": -12.4,
+          "p25": -4.1,
+          "p50": 3.7,
+          "p75": 12.1,
+          "p90": 20.8,
+          "stdev": 13.8,
+          "typical": 8.5
+        }
+      ],
+      "sampleSignals": false,
+      "sector": "Information Technology",
+      "signals": [
+        {
+          "accession": "0001045810-26-000101",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-12-09",
+          "form": "10-Q",
+          "quote": "Demand for Blackwell drove our growth, and, in our third quarter of fiscal year 2027, we commenced production shipments to customers of our next-generation Rubin systems.",
+          "section": "MD&A",
+          "summary": "Blackwell demand drove growth, and production shipments of next-generation Rubin systems began in the third quarter of fiscal 2027."
+        },
+        {
+          "accession": "0001045810-26-000101",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-12-09",
+          "form": "10-Q",
+          "quote": "In September 2026, we entered into an agreement to acquire Hugging Face for $11.9 billion, subject to certain adjustments, pending regulatory approval and certain closing conditions.",
+          "section": "MD&A",
+          "summary": "NVIDIA agreed in September 2026 to acquire Hugging Face for $11.9 billion, pending regulatory approval and closing conditions."
+        },
+        {
+          "accession": "0001045810-26-000101",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-12-09",
+          "form": "10-Q",
+          "quote": "We have made, and may continue to make, investments and commitments in our ecosystem to enhance our growth opportunities, cultivate our ecosystem, and strengthen our competitive position in frontier labs, infrastructure financiers, and other private companies.",
+          "section": "MD&A",
+          "summary": "NVIDIA has made, and may continue to make, ecosystem investments and commitments in frontier labs, infrastructure financiers, and other private companies."
+        },
+        {
+          "accession": "0001045810-26-000101",
+          "citationNote": "Real EDGAR filing; signals selected from an offline mock keyword pilot (not Nebius AI Cloud) with summaries curated against the verbatim quotes. Width effect untested.",
+          "edgarUrl": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.html",
+          "extractionMethod": "mock_keyword_pilot",
+          "filed": "2026-12-09",
+          "form": "10-Q",
+          "quote": "Long manufacturing lead times and uncertain supply and capacity availability, combined with a failure to estimate customer demand accurately, has led and could in the future lead to mismatches between supply and demand.",
+          "section": "Risk Factors",
+          "summary": "Long manufacturing lead times and uncertain supply and capacity could again cause mismatches between supply and demand."
+        }
+      ],
+      "ticker": "NVDA",
+      "verdict": "Nvidia usually moves about 1.7% in a day and 8.5% in a month (typical = median absolute move; middle half of months -4.1% to +12.1%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "widthTested": true
+    }
+  }
+}
