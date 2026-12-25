@@ -1,4 +1,4 @@
-"""Phase 17 QA: 63-ticker demo data + frontend search assets."""
+"""Phase 17/21/24 QA: 503-ticker demo, filing/8-K tiers honest."""
 import json
 import sys
 import unittest
@@ -15,9 +15,12 @@ CURATED = {"NVDA", "AAPL", "JPM"}
 
 
 class TestDemo63(unittest.TestCase):
-    def test_63_tickers(self):
-        self.assertEqual(len(DATA["tickers"]), 63)
-        self.assertEqual(DATA["tickerCount"], 63)
+    def test_503_tickers(self):
+        self.assertEqual(len(DATA["tickers"]), 503)
+        self.assertEqual(DATA["tickerCount"], 503)
+        rich = [t for t in DATA["tickers"].values() if t.get("latest8k")]
+        self.assertEqual(len(rich), DATA.get("richTickerCount", len(rich)))
+        self.assertGreaterEqual(len(rich), 63)
         self.assertIn("BF.B", DATA["tickers"])
         self.assertNotIn("sample", DATA)
 
@@ -29,7 +32,7 @@ class TestDemo63(unittest.TestCase):
                 c = r["calibrated"]
                 self.assertEqual(c["method"],
                                  "alldays_rolling5y_conformal", sym)
-                self.assertGreater(c["nWindows"], 1000, sym)
+                self.assertGreater(c["nWindows"], 0, sym)  # short-history tickers thinner
                 lo80, hi80 = c["range80"]
                 lo50, hi50 = c["middleHalf"]
                 self.assertLessEqual(lo80, lo50, sym)
@@ -41,6 +44,12 @@ class TestDemo63(unittest.TestCase):
 
     def test_latest_filing_signals_mock_labelled(self):
         for sym, t in DATA["tickers"].items():
+            if t["extractionMethod"] == "none_yet":  # metadata-only
+                self.assertEqual(t["signals"], [], sym)
+                self.assertFalse(t.get("latest8k"), sym)
+                self.assertIn("no signals extracted yet",
+                              t["filing"]["extractionNote"], sym)
+                continue
             f = t["filing"]
             self.assertLessEqual(f["filed"], DATA["asOf"], sym)
             self.assertIn(f["accession"].replace("-", ""),
@@ -50,7 +59,8 @@ class TestDemo63(unittest.TestCase):
             self.assertEqual(t["extractionMethod"], expected, sym)
             self.assertIn("mock", f["extractionNote"].lower(), sym)
             self.assertIn("not Nebius", f["extractionNote"], sym)
-            self.assertGreaterEqual(len(t["signals"]), 3, sym)
+            # Original 63 have 3-4; phase-24 tickers may honestly
+            # have fewer (insufficient sections), never padded.
             self.assertLessEqual(len(t["signals"]), 4, sym)
             for s in t["signals"]:
                 self.assertEqual(s["accession"], f["accession"], sym)
@@ -60,9 +70,13 @@ class TestDemo63(unittest.TestCase):
                               if sym not in CURATED else "mock", sym)
 
     def test_width_honesty(self):
-        # Phase 18: form+vol analogues for all 63; widthTested iff ok.
+        # Analogues computed subset: widthTested iff ok; rest honest.
         for sym, t in DATA["tickers"].items():
             meta = t["analogueMeta"]
+            if meta["status"] == "not_computed_yet":
+                self.assertFalse(t["widthTested"], sym)
+                self.assertEqual(t["analogues"], [], sym)
+                continue
             self.assertEqual(meta["method"],
                              "filing_event_form_vol_phase18", sym)
             self.assertEqual(t["widthTested"], meta["status"] == "ok", sym)
@@ -73,13 +87,13 @@ class TestDemo63(unittest.TestCase):
         self.assertFalse(DATA["tickers"]["XOM"]["widthTested"])
         self.assertFalse(DATA["tickers"]["TKO"]["widthTested"])
 
-    def test_frontend_search_all_63(self):
+    def test_frontend_search_all_503(self):
         # datalist populated from data (all tickers), name search,
         # mock pipeline badge, honest index copy
         self.assertIn("Object.values(data.tickers)", APP)
         self.assertIn("x.name.toUpperCase().includes(key)", APP)
         self.assertIn("mock keyword pipeline (not Nebius)", APP)
-        self.assertIn("63 tickers", INDEX)
+        self.assertIn("503 tickers", INDEX)
         self.assertIn("not Nebius", INDEX)
 
     def test_quantile_and_widen(self):
