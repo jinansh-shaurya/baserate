@@ -168,7 +168,22 @@
           "p75": 1.0,
           "p90": 2.1,
           "stdev": 1.8,
-          "typical": 0.9
+          "typical": 0.9,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 0.9,
+            "middleHalf": [
+              -1.3,
+              1.5
+            ],
+            "range80": [
+              -3.5,
+              3.6
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4472,
+            "backtestCoverage80": 0.7718
+          }
         },
         {
           "days": 5,
@@ -188,7 +203,22 @@
           "p75": 2.8,
           "p90": 5.1,
           "stdev": 3.9,
-          "typical": 2.3
+          "typical": 2.3,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 2.4,
+            "middleHalf": [
+              -2.5,
+              3.4
+            ],
+            "range80": [
+              -5.8,
+              6.3
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4897,
+            "backtestCoverage80": 0.7842
+          }
         },
         {
           "days": 20,
@@ -208,7 +238,22 @@
           "p75": 7.9,
           "p90": 11.9,
           "stdev": 7.8,
-          "typical": 5.8
+          "typical": 5.8,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 5.4,
+            "middleHalf": [
+              -4.6,
+              6.8
+            ],
+            "range80": [
+              -9.0,
+              11.6
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4977,
+            "backtestCoverage80": 0.7971
+          }
         }
       ],
       "sampleSignals": false,
@@ -260,7 +305,7 @@
         }
       ],
       "ticker": "AAPL",
-      "verdict": "Apple Inc. usually moves about 0.9% in a day and 5.8% in a month (typical = median absolute move; middle half of months -2.6% to +7.9%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "verdict": "Apple Inc. usually moves about 0.9% in a day and 5.8% in a month (typical = median absolute move; calibrated middle half of months -4.6% to +6.8% (filing-event backtest covered 50% at nominal 50%), so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
       "widthTested": true
     },
     "JPM": {
@@ -428,7 +473,22 @@
           "p75": 0.9,
           "p90": 1.8,
           "stdev": 1.7,
-          "typical": 0.8
+          "typical": 0.8,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 0.8,
+            "middleHalf": [
+              -1.2,
+              1.4
+            ],
+            "range80": [
+              -3.1,
+              3.1
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4472,
+            "backtestCoverage80": 0.7718
+          }
         },
         {
           "days": 5,
@@ -448,7 +508,22 @@
           "p75": 2.4,
           "p90": 4.3,
           "stdev": 3.6,
-          "typical": 2.0
+          "typical": 2.0,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 2.0,
+            "middleHalf": [
+              -2.0,
+              2.9
+            ],
+            "range80": [
+              -4.8,
+              5.4
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4897,
+            "backtestCoverage80": 0.7842
+          }
         },
         {
           "days": 20,
@@ -468,7 +543,22 @@
           "p75": 5.8,
           "p90": 9.5,
           "stdev": 6.9,
-          "typical": 4.4
+          "typical": 4.4,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 4.8,
+            "middleHalf": [
+              -3.2,
+              6.6
+            ],
+            "range80": [
+              -7.5,
+              10.3
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4977,
+            "backtestCoverage80": 0.7971
+          }
         }
       ],
       "sampleSignals": false,
@@ -520,7 +610,7 @@
         }
       ],
       "ticker": "JPM",
-      "verdict": "JPMorgan Chase usually moves about 0.8% in a day and 4.4% in a month (typical = median absolute move; middle half of months -2.5% to +5.8%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "verdict": "JPMorgan Chase usually moves about 0.8% in a day and 4.4% in a month (typical = median absolute move; calibrated middle half of months -3.2% to +6.6% (filing-event backtest covered 50% at nominal 50%), so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
       "widthTested": true
     },
     "NVDA": {
@@ -691,7 +781,22 @@
           "p75": 1.9,
           "p90": 3.7,
           "stdev": 3.2,
-          "typical": 1.7
+          "typical": 1.7,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 1.9,
+            "middleHalf": [
+              -2.8,
+              3.1
+            ],
+            "range80": [
+              -6.8,
+              7.0
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4472,
+            "backtestCoverage80": 0.7718
+          }
         },
         {
           "days": 5,
@@ -711,7 +816,22 @@
           "p75": 4.9,
           "p90": 9.0,
           "stdev": 6.7,
-          "typical": 4.1
+          "typical": 4.1,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 4.5,
+            "middleHalf": [
+              -4.7,
+              6.2
+            ],
+            "range80": [
+              -10.2,
+              12.0
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4897,
+            "backtestCoverage80": 0.7842
+          }
         },
         {
           "days": 20,
@@ -731,7 +851,22 @@
           "p75": 12.1,
           "p90": 20.8,
           "stdev": 13.8,
-          "typical": 8.5
+          "typical": 8.5,
+          "calibrated": {
+            "method": "alldays_rolling5y_conformal",
+            "typical": 8.6,
+            "middleHalf": [
+              -6.5,
+              12.4
+            ],
+            "range80": [
+              -16.6,
+              25.0
+            ],
+            "nWindows": 1255,
+            "backtestCoverage50": 0.4977,
+            "backtestCoverage80": 0.7971
+          }
         }
       ],
       "sampleSignals": false,
@@ -783,8 +918,10 @@
         }
       ],
       "ticker": "NVDA",
-      "verdict": "Nvidia usually moves about 1.7% in a day and 8.5% in a month (typical = median absolute move; middle half of months -4.1% to +12.1%, so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
+      "verdict": "Nvidia usually moves about 1.7% in a day and 8.5% in a month (typical = median absolute move; calibrated middle half of months -6.5% to +12.4% (filing-event backtest covered 50% at nominal 50%), so the range is not symmetric around zero). Similar past filings show no clear change in how much it moves.",
       "widthTested": true
     }
-  }
+  },
+  "calibrationNote": "Calibrated ranges: alldays_rolling5y_conformal (all-days rolling-5y quantiles + online conformal widening, leakage-purged). Filing-event backtest on 63 tickers: 80% range covered 78.4%, middle half covered 47.8% (nominal 80%/50% -- still slightly under, h1 weakest). Raw p25-p75 are unconditional historical quantiles, not filing-event predictions. Historical ranges, not a forecast. Not financial advice.",
+  "calibrationMethod": "alldays_rolling5y_conformal"
 }

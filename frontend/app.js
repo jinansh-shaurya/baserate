@@ -10,9 +10,9 @@ function fmt(n){return (n>0?"+":"")+Number(n).toFixed(1)+"%";}
 
 function render(t){
   errorEl.textContent = "";
-  const pills = t.ranges.map(r=>`<div class="pill">${r.days} day${r.days>1?"s":""} ${Number(r.typical).toFixed(1)}%<small>typical (median |move|) · middle half ${fmt(r.p25)} to ${fmt(r.p75)} · n=${r.n} overlapping windows</small></div>`).join("");
+  const pills = t.ranges.map(r=>r.calibrated?`<div class="pill">${r.days} day${r.days>1?"s":""} ${Number(r.calibrated.typical).toFixed(1)}%<small>typical (median |move|, rolling 5y) · calibrated middle half ${fmt(r.calibrated.middleHalf[0])} to ${fmt(r.calibrated.middleHalf[1])} · calibrated 80% range ${fmt(r.calibrated.range80[0])} to ${fmt(r.calibrated.range80[1])} · backtest covered ${(r.calibrated.backtestCoverage80*100).toFixed(0)}% at nominal 80%</small></div>`:`<div class="pill">${r.days} day${r.days>1?"s":""} ${Number(r.typical).toFixed(1)}%<small>typical (median |move|) · middle half ${fmt(r.p25)} to ${fmt(r.p75)} · n=${r.n} overlapping windows</small></div>`).join("");
   const signals = t.signals.map((s,i)=>{const cite=s.edgarUrl?` · <a href="${esc(s.edgarUrl)}" target="_blank" rel="noopener">EDGAR filing</a>`:(s.citationNote?` · ${esc(s.citationNote)}`:"");
-    return `<li>${esc(s.summary)} <button class="chip-cite" data-cite="${i}" aria-label="Show citation ${i+1}">[${i+1}]</button><div id="cite-${i}" hidden><blockquote>“${esc(s.quote)}”</blockquote><small>${esc(s.form||(t.filing?t.filing.type:"Filing"))} · ${esc(s.section)} · filed ${esc(s.filed||(t.filing?t.filing.filed:""))} · accession ${esc(s.accession||(t.filing?t.filing.accession:""))}${cite}</small></div></li>`;}).join("");
+    return `<li>${esc(s.summary)} <button type="button" class="chip-cite" data-cite="${i}" aria-expanded="false" aria-controls="cite-${i}" aria-label="Show citation ${i+1}">[${i+1}]</button><div id="cite-${i}" hidden><blockquote>“${esc(s.quote)}”</blockquote><small>${esc(s.form||(t.filing?t.filing.type:"Filing"))} · ${esc(s.section)} · filed ${esc(s.filed||(t.filing?t.filing.filed:""))} · accession ${esc(s.accession||(t.filing?t.filing.accession:""))}${cite}</small></div></li>`;}).join("");
   const analogues = t.analogues.map(a=>`<article class="analogue"><strong>${esc(a.date)}</strong><p>${esc(a.label)}</p><p>Next 20 days: <strong>${fmt(a.outcome20)}</strong><br>Typical was ${Number(a.typical).toFixed(1)}%</p></article>`).join("");
   const methodBadge = t.sampleSignals ? '<span class="badge">Sample filing signals</span>'
     : t.extractionMethod === "mock_keyword_pilot" ? '<span class="badge">Real filing · mock extraction pilot (not Nebius)</span>'
@@ -27,15 +27,15 @@ function render(t){
   <p>${esc(t.sector)} · Last close $${Number(t.lastClose).toFixed(2)} · as of ${esc(t.asOf||DATA.asOf||"")}</p>
   <p class="disclaimer">Base rates: ${esc(t.priceSource||DATA.priceSource||"source not labelled")} · ${esc(t.priceRowsUsed||"")} price rows, ${esc(t.priceFirstDate||"")} to ${esc(t.priceLastDate||"")}.</p>
   <p class="verdict">${esc(t.verdict)}</p><div class="pills">${pills}</div>
-  <p class="disclaimer">${esc(t.nDisclosure||"n counts overlapping windows, not independent observations.")} Typical is median absolute move; the middle half (p25–p75) shows asymmetry — ranges are not symmetric around zero.</p>
-  <details><summary>Show the numbers</summary><table><thead><tr><th>Window</th><th>Typical</th><th>p25</th><th>p75</th><th>n (overlapping)</th></tr></thead><tbody>${rows}</tbody></table></details></section>
+  <p class="disclaimer">${esc(DATA.calibrationNote||"")} ${esc(t.nDisclosure||"n counts overlapping windows, not independent observations.")} Ranges are not symmetric around zero.</p>
+  <details><summary>Show the numbers</summary><table><caption class="sr-only">Historical move ranges by window</caption><thead><tr><th scope="col">Window</th><th scope="col">Typical</th><th scope="col">p25</th><th scope="col">p75</th><th scope="col">n (overlapping)</th></tr></thead><tbody>${rows}</tbody></table></details></section>
   <section class="card"><h3>Does the filing change that? ${methodBadge}</h3><p><span class="badge">${esc(t.filingVerdict)}</span></p>${filingNote}${t.signals.length && !t.widthTested?'<p class="disclaimer">Width effect untested: extracted signals alone do not prove wider/narrower moves until the analogue width test passes.</p>':""}${emptySignals}<ul>${signals}</ul></section>
   <section class="card"><h3>Similar times before</h3><p>${esc(t.analogueSummary)}</p><div class="grid">${analogues}</div>
   <p class="disclaimer">Analogues (when shown) include cases where little happened. Past cases are not a forecast.</p></section>`;
   app.querySelectorAll("[data-cite]").forEach(btn=>{
     btn.addEventListener("click",()=>{
       const el=document.getElementById("cite-"+btn.dataset.cite);
-      el.hidden=!el.hidden;
+      el.hidden=!el.hidden; btn.setAttribute("aria-expanded",String(!el.hidden));
     });
   });
 }
@@ -53,7 +53,7 @@ fetch("data.json").then(r=>{if(!r.ok)throw new Error("data.json "+r.status);retu
   const list=document.getElementById("tickers");
   Object.values(data.tickers).forEach(t=>{
     const o=document.createElement("option"); o.value=t.ticker; o.label=t.name; list.appendChild(o);
-    const b=document.createElement("button"); b.className="chip"; b.textContent=t.ticker;
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t.ticker;
     b.addEventListener("click",()=>lookup(t.ticker)); chips.appendChild(b);
   });
   lookup(data.tickers.NVDA ? "NVDA" : Object.keys(data.tickers)[0]);
