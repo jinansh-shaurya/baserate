@@ -30,9 +30,12 @@ for sym,t in d['tickers'].items():
     k=t['latest8k']; assert [x['tier'] for x in t['evidenceTiers']]==['periodic_10k_q','current_8k'], sym
     assert k['filing']['type']=='8-K' and k['filing']['filed']<=d['asOf'] and k['widthTested'] is False, sym
     assert k['filing']['accession']!=f['accession'], sym
-    assert all(sg['accession']==k['filing']['accession'] and sg['extractionMethod']=='mock_keyword_8k' and sg['quote'] for sg in k['signals']), sym
+    assert all(sg['accession']==k['filing']['accession'] and sg['extractionMethod'] in ('mock_keyword_8k','mock_keyword_8k_exhibit') and sg['quote'] for sg in k['signals']), sym
 from collections import Counter
 assert Counter(t['analogueMeta']['status'] for t in d['tickers'].values())=={'ok':61,'exploratory':1,'insufficient_cases':1}
+assert Counter(t['latest8k']['exhibitStatus'] for t in d['tickers'].values())=={'not_applicable':30,'ok':28,'insufficient_evidence':5}
+assert Counter(t['latest8k']['status'] for t in d['tickers'].values())=={'ok':41,'insufficient_evidence':22}
+assert Counter(sg['extractionMethod'] for t in d['tickers'].values() for sg in t['latest8k']['signals'])=={'mock_keyword_8k_exhibit':109,'mock_keyword_8k':27}
 assert d['tickers']['XOM']['widthTested'] is False and d['tickers']['TKO']['widthTested'] is False
-print('frontend/data.json QA checks pass, 63 tickers calibrated, phase18 analogues 61 ok/1 exploratory/1 insufficient, mock-labelled, distinct 8-K tier')
+print('frontend/data.json QA checks pass, 63 tickers calibrated, phase18 analogues 61 ok/1 exploratory/1 insufficient, mock-labelled, distinct 8-K tier + phase19 furnished exhibits 28 ok/109 exhibit signals')
 PY

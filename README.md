@@ -14,11 +14,11 @@ Built for the Nebius AI Builder Hackathon by Jinansh Shah + Shaurya Sancheti
 Nebius AI Cloud (batch extraction, promo credits only, no paid billing);
 Token Factory is not required.
 
-> **Real demo data, 63 tickers (phase 17): calibrated ranges + latest real SEC filing per ticker, mock extraction labelled — not Nebius yet.**
+> **Real demo data, 63 tickers (phases 17–19): calibrated ranges + latest real SEC filing per ticker + a separate latest-8-K evidence tier, mock extraction labelled — not Nebius yet.**
 > `frontend/data.json` carries real 1/5/20-day base rates as of 24 Dec 2026
 > (Yahoo Finance chart API adjusted close, 10y daily — unofficial free
 > source, licence/terms check still needed before submission; Stooq
-> returned a bot-check) and 4 signals per ticker from its real SEC filing
+> returned a bot-check) and 3–4 signals per ticker from its real SEC filing
 > (NVDA 10-Q `0001045810-26-000101` filed 2026-12-09; AAPL 10-K
 > `0000320193-26-000026` and JPM 10-Q `0001628280-26-069523`, both filed
 > 2026-11-03; EDGAR-linked, verbatim quotes) selected by
@@ -30,7 +30,13 @@ Token Factory is not required.
 > ratios with shrinkage + bootstrap CIs: 61 width-tested (55 no clear
 > change, 5 wider, 1 narrower at 20d; median ratio 1.002), TKO
 > exploratory and XOM insufficient (thin histories, no verdict).
-> NVDA/AAPL/JPM all "no clear change".
+> NVDA/AAPL/JPM all "no clear change". A separate latest-8-K tier
+> (phases 18–19) shows each ticker's most recent 8-K with mock keyword
+> signals from the primary document plus furnished Item 2.02/7.01
+> exhibits (EX-99.x) where present: 41/63 tickers have ≥1 cited 8-K
+> signal (109 exhibit + 27 primary, all verbatim-quoted), 22 are
+> honestly `insufficient_evidence`. The 8-K tier never changes the
+> verdict or ranges — its width effect is untested and labelled so.
 > Sample fixtures (`DEMO`) remain in `tests/` only.
 
 ## Quick start
@@ -87,12 +93,14 @@ src/baserate/   base_rates, validator, build_data, analogues, sec_ingest,
                 phase16_calibration, gate_jan17, phase15_prices_ab
 Dockerfile      static demo image + batch job (command override)
 docker-compose.yml  demo service + profile-gated batch, scale-to-zero
-scripts/        build_pilot_signals.py, build_real_analogues.py (real demo)
+scripts/        build_pilot_signals.py, build_real_analogues.py (real demo),
+                phase18_latest_8k.py, phase19_8k_exhibits.py (8-K tier)
 data/           master_real.json (ticker name/sector/CIK for the demo)
-frontend/       static demo page + generated real data.json (63 tickers, phase 17)
+frontend/       static demo page + generated real data.json (63 tickers, phases 17–19)
 label-pack-60/  60-filing blind label pack (stage A/B sheets, scoring)
 tests/          unittest suites + fixtures (sample/synthetic, labelled)
-docs/           per-module design notes
+docs/           per-module design notes + per-phase reports
+.github/        CI: offline test suite on Python 3.10 + 3.12 (no secrets)
 ```
 
 ## Configuration
@@ -105,6 +113,10 @@ contact string per SEC fair-access rules.
 
 ## Status / roadmap
 
+- Done (25 Dec 2026): 63-ticker calibrated demo, real analogues with
+  width verdicts, latest-8-K + furnished-exhibit evidence tier,
+  60-filing label pack, 279 offline tests + CI. Extraction is still
+  mock keyword (labelled in data and UI); no Nebius inference yet.
 - Jan 3: Nebius AI Cloud credits + no-card deployment proof
 - Jan 17: A/B/C go/no-go gate (does filing context beat base rates?)
 - Feb 7: MVP · Feb 21: freeze · Mar 11: submit
