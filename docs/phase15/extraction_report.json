@@ -1,0 +1,60 @@
+{
+  "extraction_method": "mock_keyword_pipeline",
+  "mock_only_no_nebius_spend": true,
+  "target_sample": 500,
+  "sample_filings": 500,
+  "sample_shortfall": 0,
+  "manifest_rejected_rows": 0,
+  "texts_on_disk": 500,
+  "fetch_queue_filings": 0,
+  "fetch_eta_seconds_at_5rps": 0.0,
+  "section_rows": 1000,
+  "status_counts": {
+    "ok": 765,
+    "insufficient_evidence": 201,
+    "section_absent": 33,
+    "section_missing": 1
+  },
+  "missing_reason_counts": {
+    "absent_no_item": 29,
+    "amendment_partial": 4,
+    "heading_unparsed": 1
+  },
+  "insufficient_reason_counts": {
+    "no_material_change": 162,
+    "short_section_no_keyword": 25,
+    "no_keyword_match": 10,
+    "incorporated_by_reference": 4
+  },
+  "usable_as_no_change_rows": 162,
+  "ok_rate_present_sections": 0.7911,
+  "filings_with_ok_section": 497,
+  "validator_pass_rate": 1.0,
+  "citation_validity": 1.0,
+  "citations_verbatim": 3269,
+  "citations_total": 3269,
+  "signals_total": 3269,
+  "category_distribution": {
+    "liquidity": 642,
+    "demand": 549,
+    "regulation": 473,
+    "margins": 446,
+    "guidance": 414,
+    "supply_chain": 361,
+    "competition": 195,
+    "litigation": 189
+  },
+  "excerpt_tokens_max": 11986,
+  "historical_excerpt_tokens_max": 3000,
+  "historical_cap_tokens": 3000,
+  "mean_estimated_cost_per_section_usd": 0.001219,
+  "cost_basis": "historical_tier",
+  "extrapolated_cost_500_filings_usd": 1.22,
+  "extrapolated_cost_31525_filings_usd": 76.86,
+  "gates": {
+    "citation_validity_ge_98pct": true,
+    "validator_pass_rate_ge_95pct": true,
+    "texts_cover_full_sample": true
+  },
+  "next_step": "sample complete; human-label pack next"
+}

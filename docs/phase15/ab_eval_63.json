@@ -1,0 +1,468 @@
+{
+  "phase": 15,
+  "method": "63-ticker filing events; A=base rate, B=A width scaled by filing form (PROXY, not extracted signals), C=form+vol regime (secondary)",
+  "caveats": [
+    "B signal is filing form only; extracted content signals are mock_keyword_pipeline, not tested here",
+    "prices Yahoo chart adjclose unofficial, licence pending; Stooq bot-checked",
+    "constituents current snapshot: survivorship bias",
+    "overlapping 5/20d windows; date-cluster bootstrap CIs are the result, negative diff = improvement",
+    "thin histories: XOM 2 filings (new CIK), TKO/APO short; per-ticker A falls back to pooled when thin (disclosed via fallback_rate)"
+  ],
+  "leakage_purge": {
+    "anchor": "last close strictly before EDGAR available_at (16:00 ET close time, DST-correct)",
+    "training_purge": "harness: train outcome_end < test anchor date (explicit trading days)",
+    "regime": "prior vols strictly before anchor only",
+    "amendments_excluded": 29,
+    "audit": {
+      "anchor_close_before_available_at": 2634,
+      "anchor_same_day_after_close_filing": 1496,
+      "anchor_prior_day_intraday_or_weekend_filing": 1138
+    }
+  },
+  "n_tickers": 63,
+  "price_rows": 188702,
+  "n_filings": 2667,
+  "n_events": 2634,
+  "excluded": {
+    "amendment_excluded": 29,
+    "outcome_beyond_price_history": 4
+  },
+  "config": {
+    "min_train": 30,
+    "min_conditional": 8,
+    "embargo_days": 0,
+    "shrinkage_k": 20.0,
+    "bootstrap_iters": 200,
+    "taus": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "recency_half_life_days": null,
+    "walk_forward": "expanding, purged by outcome_end/horizon",
+    "tier_model": "B/C scale A width only; median unchanged"
+  },
+  "n_observations": 7902,
+  "n_evaluated": 7756,
+  "n_skipped_warmup": 146,
+  "duplicates_dropped": 0,
+  "tiers": {
+    "A": {
+      "n": 7756,
+      "coverage_50": 0.4184,
+      "coverage_80": 0.7006,
+      "coverage_error_50": -0.0816,
+      "coverage_error_80": -0.0994,
+      "width_50": 0.053997,
+      "width_80": 0.108825,
+      "interval_score_50": 0.144218,
+      "interval_score_80": 0.225962,
+      "pinball": 0.016062,
+      "mae_median": 0.043317,
+      "fallbacks": 1348,
+      "fallback_rate": 0.1738
+    },
+    "B": {
+      "n": 7756,
+      "coverage_50": 0.4153,
+      "coverage_80": 0.6988,
+      "coverage_error_50": -0.0847,
+      "coverage_error_80": -0.1012,
+      "width_50": 0.053794,
+      "width_80": 0.10868,
+      "interval_score_50": 0.144116,
+      "interval_score_80": 0.226012,
+      "pinball": 0.016058,
+      "mae_median": 0.043317,
+      "fallbacks": 2803,
+      "fallback_rate": 0.3614
+    },
+    "C": {
+      "n": 7756,
+      "coverage_50": 0.4175,
+      "coverage_80": 0.6953,
+      "coverage_error_50": -0.0825,
+      "coverage_error_80": -0.1047,
+      "width_50": 0.054042,
+      "width_80": 0.109254,
+      "interval_score_50": 0.144341,
+      "interval_score_80": 0.226601,
+      "pinball": 0.016081,
+      "mae_median": 0.043317,
+      "fallbacks": 5773,
+      "fallback_rate": 0.7443
+    }
+  },
+  "conditional_only": {
+    "A": {
+      "n": 6408,
+      "coverage_50": 0.4039,
+      "coverage_80": 0.6835,
+      "coverage_error_50": -0.0961,
+      "coverage_error_80": -0.1165,
+      "width_50": 0.055331,
+      "width_80": 0.110636,
+      "interval_score_50": 0.150492,
+      "interval_score_80": 0.236181,
+      "pinball": 0.016772,
+      "mae_median": 0.045235,
+      "fallbacks": 0,
+      "fallback_rate": 0.0
+    },
+    "B": {
+      "n": 4953,
+      "coverage_50": 0.3975,
+      "coverage_80": 0.6867,
+      "coverage_error_50": -0.1025,
+      "coverage_error_80": -0.1133,
+      "width_50": 0.056253,
+      "width_80": 0.113308,
+      "interval_score_50": 0.149366,
+      "interval_score_80": 0.229251,
+      "pinball": 0.016584,
+      "mae_median": 0.045303,
+      "fallbacks": 0,
+      "fallback_rate": 0.0
+    },
+    "C": {
+      "n": 1983,
+      "coverage_50": 0.3989,
+      "coverage_80": 0.7005,
+      "coverage_error_50": -0.1011,
+      "coverage_error_80": -0.0995,
+      "width_50": 0.057506,
+      "width_80": 0.11679,
+      "interval_score_50": 0.1436,
+      "interval_score_80": 0.215773,
+      "pinball": 0.015897,
+      "mae_median": 0.044021,
+      "fallbacks": 0,
+      "fallback_rate": 0.0
+    }
+  },
+  "by_horizon": {
+    "1": {
+      "A": {
+        "n": 2595,
+        "coverage_50": 0.4085,
+        "coverage_80": 0.6794,
+        "coverage_error_50": -0.0915,
+        "coverage_error_80": -0.1206,
+        "width_50": 0.026782,
+        "width_80": 0.057339,
+        "interval_score_50": 0.082011,
+        "interval_score_80": 0.132078,
+        "pinball": 0.00915,
+        "mae_median": 0.024076,
+        "fallbacks": 459,
+        "fallback_rate": 0.1769
+      },
+      "B": {
+        "n": 2595,
+        "coverage_50": 0.4073,
+        "coverage_80": 0.6794,
+        "coverage_error_50": -0.0927,
+        "coverage_error_80": -0.1206,
+        "width_50": 0.026866,
+        "width_80": 0.057976,
+        "interval_score_50": 0.08165,
+        "interval_score_80": 0.130944,
+        "pinball": 0.009109,
+        "mae_median": 0.024076,
+        "fallbacks": 944,
+        "fallback_rate": 0.3638
+      },
+      "C": {
+        "n": 2595,
+        "coverage_50": 0.4031,
+        "coverage_80": 0.6744,
+        "coverage_error_50": -0.0969,
+        "coverage_error_80": -0.1256,
+        "width_50": 0.026802,
+        "width_80": 0.057523,
+        "interval_score_50": 0.082047,
+        "interval_score_80": 0.132016,
+        "pinball": 0.00915,
+        "mae_median": 0.024076,
+        "fallbacks": 1934,
+        "fallback_rate": 0.7453
+      }
+    },
+    "5": {
+      "A": {
+        "n": 2582,
+        "coverage_50": 0.4245,
+        "coverage_80": 0.7146,
+        "coverage_error_50": -0.0755,
+        "coverage_error_80": -0.0854,
+        "width_50": 0.047413,
+        "width_80": 0.097678,
+        "interval_score_50": 0.126405,
+        "interval_score_80": 0.197812,
+        "pinball": 0.014064,
+        "mae_median": 0.037873,
+        "fallbacks": 446,
+        "fallback_rate": 0.1727
+      },
+      "B": {
+        "n": 2582,
+        "coverage_50": 0.4241,
+        "coverage_80": 0.7157,
+        "coverage_error_50": -0.0759,
+        "coverage_error_80": -0.0843,
+        "width_50": 0.047635,
+        "width_80": 0.098441,
+        "interval_score_50": 0.126018,
+        "interval_score_80": 0.197793,
+        "pinball": 0.014044,
+        "mae_median": 0.037873,
+        "fallbacks": 931,
+        "fallback_rate": 0.3606
+      },
+      "C": {
+        "n": 2582,
+        "coverage_50": 0.4241,
+        "coverage_80": 0.7119,
+        "coverage_error_50": -0.0759,
+        "coverage_error_80": -0.0881,
+        "width_50": 0.047586,
+        "width_80": 0.098375,
+        "interval_score_50": 0.126315,
+        "interval_score_80": 0.198794,
+        "pinball": 0.014079,
+        "mae_median": 0.037873,
+        "fallbacks": 1921,
+        "fallback_rate": 0.744
+      }
+    },
+    "20": {
+      "A": {
+        "n": 2579,
+        "coverage_50": 0.4223,
+        "coverage_80": 0.708,
+        "coverage_error_50": -0.0777,
+        "coverage_error_80": -0.092,
+        "width_50": 0.087973,
+        "width_80": 0.17179,
+        "interval_score_50": 0.224645,
+        "interval_score_80": 0.34861,
+        "pinball": 0.025017,
+        "mae_median": 0.068125,
+        "fallbacks": 443,
+        "fallback_rate": 0.1718
+      },
+      "B": {
+        "n": 2579,
+        "coverage_50": 0.4145,
+        "coverage_80": 0.7014,
+        "coverage_error_50": -0.0855,
+        "coverage_error_80": -0.0986,
+        "width_50": 0.087055,
+        "width_80": 0.16995,
+        "interval_score_50": 0.225087,
+        "interval_score_80": 0.349921,
+        "pinball": 0.025065,
+        "mae_median": 0.068125,
+        "fallbacks": 928,
+        "fallback_rate": 0.3598
+      },
+      "C": {
+        "n": 2579,
+        "coverage_50": 0.4254,
+        "coverage_80": 0.6999,
+        "coverage_error_50": -0.0746,
+        "coverage_error_80": -0.1001,
+        "width_50": 0.087914,
+        "width_80": 0.172197,
+        "interval_score_50": 0.225068,
+        "interval_score_80": 0.349613,
+        "pinball": 0.025058,
+        "mae_median": 0.068125,
+        "fallbacks": 1918,
+        "fallback_rate": 0.7437
+      }
+    }
+  },
+  "comparisons": {
+    "B_vs_A": {
+      "n": 7756,
+      "n_dates": 1024,
+      "mean_pinball_diff": -4e-06,
+      "relative_diff": -0.0003,
+      "ci95": [
+        -2.3e-05,
+        1.8e-05
+      ],
+      "sign_convention": "negative = tier error lower (improvement)"
+    },
+    "C_vs_A": {
+      "n": 7756,
+      "n_dates": 1024,
+      "mean_pinball_diff": 1.9e-05,
+      "relative_diff": 0.0012,
+      "ci95": [
+        -5e-06,
+        4.2e-05
+      ],
+      "sign_convention": "negative = tier error lower (improvement)"
+    },
+    "C_vs_B": {
+      "n": 7756,
+      "n_dates": 1024,
+      "mean_pinball_diff": 2.3e-05,
+      "relative_diff": 0.0014,
+      "ci95": [
+        -2e-06,
+        5.3e-05
+      ],
+      "sign_convention": "negative = tier error lower (improvement)"
+    }
+  },
+  "comparisons_by_horizon": {
+    "1": {
+      "B_vs_A": {
+        "n": 2595,
+        "n_dates": 1024,
+        "mean_pinball_diff": -4.1e-05,
+        "relative_diff": -0.0044,
+        "ci95": [
+          -6.4e-05,
+          -1.4e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_A": {
+        "n": 2595,
+        "n_dates": 1024,
+        "mean_pinball_diff": 1e-06,
+        "relative_diff": 0.0001,
+        "ci95": [
+          -2.1e-05,
+          2.1e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_B": {
+        "n": 2595,
+        "n_dates": 1024,
+        "mean_pinball_diff": 4.1e-05,
+        "relative_diff": 0.0045,
+        "ci95": [
+          1.4e-05,
+          7.4e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      }
+    },
+    "5": {
+      "B_vs_A": {
+        "n": 2582,
+        "n_dates": 1020,
+        "mean_pinball_diff": -2e-05,
+        "relative_diff": -0.0014,
+        "ci95": [
+          -4.8e-05,
+          9e-06
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_A": {
+        "n": 2582,
+        "n_dates": 1020,
+        "mean_pinball_diff": 1.5e-05,
+        "relative_diff": 0.0011,
+        "ci95": [
+          -1.3e-05,
+          4.1e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_B": {
+        "n": 2582,
+        "n_dates": 1020,
+        "mean_pinball_diff": 3.5e-05,
+        "relative_diff": 0.0025,
+        "ci95": [
+          1e-06,
+          7.1e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      }
+    },
+    "20": {
+      "B_vs_A": {
+        "n": 2579,
+        "n_dates": 1018,
+        "mean_pinball_diff": 4.8e-05,
+        "relative_diff": 0.0019,
+        "ci95": [
+          -7e-06,
+          9.4e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_A": {
+        "n": 2579,
+        "n_dates": 1018,
+        "mean_pinball_diff": 4.1e-05,
+        "relative_diff": 0.0016,
+        "ci95": [
+          -3.5e-05,
+          0.000107
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      },
+      "C_vs_B": {
+        "n": 2579,
+        "n_dates": 1018,
+        "mean_pinball_diff": -7e-06,
+        "relative_diff": -0.0003,
+        "ci95": [
+          -6.6e-05,
+          5.2e-05
+        ],
+        "sign_convention": "negative = tier error lower (improvement)"
+      }
+    }
+  },
+  "gate": {
+    "ship_tier": "A",
+    "reasons": [
+      "C does not beat B: pinball diff 2.3e-05 CI [-2e-06, 5.3e-05] (need CI < 0)",
+      "B does not beat A: pinball diff -4e-06 CI [-2.3e-05, 1.8e-05] (need CI < 0)"
+    ],
+    "rule": "highest tier with paired pinball CI<0 vs tier below, 80% coverage error within 0.05, fallback rate <0.8"
+  },
+  "recency_sensitivity": {
+    "None": {
+      "A": {
+        "pinball": 0.016062,
+        "coverage_80": 0.7006
+      },
+      "B": {
+        "pinball": 0.016058,
+        "coverage_80": 0.6988
+      },
+      "C": {
+        "pinball": 0.016081,
+        "coverage_80": 0.6953
+      }
+    },
+    "1460": {
+      "A": {
+        "pinball": 0.016062,
+        "coverage_80": 0.7405
+      },
+      "B": {
+        "pinball": 0.016057,
+        "coverage_80": 0.738
+      },
+      "C": {
+        "pinball": 0.016081,
+        "coverage_80": 0.7405
+      }
+    }
+  }
+}
