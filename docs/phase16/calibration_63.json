@@ -1,0 +1,1603 @@
+{
+  "phase": 16,
+  "method": "same 63-ticker filing events/anchors as phase 15; training source x recency/rolling x online conformal",
+  "caveats": [
+    "conformal here is sequential/online under distribution shift: no finite-sample coverage guarantee (exchangeability fails for decade-spanning filing events)",
+    "variant selection on the same backtest is optimistic; confirm on future/live filings before claiming calibration",
+    "prices Yahoo chart adjclose unofficial, licence pending",
+    "current-constituent snapshot: survivorship bias",
+    "overlapping 5/20d windows; date-cluster bootstrap CIs",
+    "demo raw ranges are unconditional all-days quantiles; calibrated ranges target filing-event coverage -- the two must not be conflated in UI copy"
+  ],
+  "leakage_purge": {
+    "anchor": "last close strictly before EDGAR available_at",
+    "training": "outcome_end < anchor (both sources)",
+    "conformal_pool": "past predictions same variant+horizon with outcome_end < test anchor only",
+    "min_calibration_pool": 100,
+    "audit": {
+      "anchor_close_before_available_at": 2634
+    },
+    "excluded": {
+      "amendment_excluded": 29,
+      "outcome_beyond_price_history": 4
+    }
+  },
+  "n_tickers": 63,
+  "n_events": 2634,
+  "n_observations": 7902,
+  "n_evaluated": 7756,
+  "variants": {
+    "filing_expanding": {
+      "config": {
+        "source": "filing",
+        "half_life_days": null,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7756,
+        "coverage_50": 0.4184,
+        "coverage_80": 0.7006,
+        "coverage_error_50": -0.0816,
+        "coverage_error_80": -0.0994,
+        "width_50": 0.053997,
+        "width_80": 0.108825,
+        "interval_score_50": 0.144218,
+        "interval_score_80": 0.225962,
+        "pinball": 0.016062,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2595,
+          "coverage_50": 0.4085,
+          "coverage_80": 0.6794,
+          "coverage_error_50": -0.0915,
+          "coverage_error_80": -0.1206,
+          "width_50": 0.026782,
+          "width_80": 0.057339,
+          "interval_score_50": 0.082011,
+          "interval_score_80": 0.132078,
+          "pinball": 0.00915,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2582,
+          "coverage_50": 0.4245,
+          "coverage_80": 0.7146,
+          "coverage_error_50": -0.0755,
+          "coverage_error_80": -0.0854,
+          "width_50": 0.047413,
+          "width_80": 0.097678,
+          "interval_score_50": 0.126405,
+          "interval_score_80": 0.197812,
+          "pinball": 0.014064,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2579,
+          "coverage_50": 0.4223,
+          "coverage_80": 0.708,
+          "coverage_error_50": -0.0777,
+          "coverage_error_80": -0.092,
+          "width_50": 0.087973,
+          "width_80": 0.17179,
+          "interval_score_50": 0.224645,
+          "interval_score_80": 0.34861,
+          "pinball": 0.025017,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4036,
+          "coverage_80": 0.6874,
+          "coverage_error_50": -0.0964,
+          "coverage_error_80": -0.1126,
+          "width_50": 0.057947,
+          "width_80": 0.117187,
+          "interval_score_50": 0.159403,
+          "interval_score_80": 0.250152,
+          "pinball": 0.017764,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2632,
+          "coverage_50": 0.4472,
+          "coverage_80": 0.7264,
+          "coverage_error_50": -0.0528,
+          "coverage_error_80": -0.0736,
+          "width_50": 0.046306,
+          "width_80": 0.092546,
+          "interval_score_50": 0.114656,
+          "interval_score_80": 0.17887,
+          "pinball": 0.012748,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "filing_recency1460": {
+      "config": {
+        "source": "filing",
+        "half_life_days": 1460,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7756,
+        "coverage_50": 0.4448,
+        "coverage_80": 0.7405,
+        "coverage_error_50": -0.0552,
+        "coverage_error_80": -0.0595,
+        "width_50": 0.058529,
+        "width_80": 0.122121,
+        "interval_score_50": 0.144453,
+        "interval_score_80": 0.224616,
+        "pinball": 0.016062,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2595,
+          "coverage_50": 0.4366,
+          "coverage_80": 0.7252,
+          "coverage_error_50": -0.0634,
+          "coverage_error_80": -0.0748,
+          "width_50": 0.029708,
+          "width_80": 0.065222,
+          "interval_score_50": 0.082107,
+          "interval_score_80": 0.129917,
+          "pinball": 0.00912,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2582,
+          "coverage_50": 0.4516,
+          "coverage_80": 0.7459,
+          "coverage_error_50": -0.0484,
+          "coverage_error_80": -0.0541,
+          "width_50": 0.051527,
+          "width_80": 0.10994,
+          "interval_score_50": 0.126434,
+          "interval_score_80": 0.197606,
+          "pinball": 0.014072,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2579,
+          "coverage_50": 0.4463,
+          "coverage_80": 0.7503,
+          "coverage_error_50": -0.0537,
+          "coverage_error_80": -0.0497,
+          "width_50": 0.094538,
+          "width_80": 0.191569,
+          "interval_score_50": 0.225225,
+          "interval_score_80": 0.346943,
+          "pinball": 0.025041,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4333,
+          "coverage_80": 0.7289,
+          "coverage_error_50": -0.0667,
+          "coverage_error_80": -0.0711,
+          "width_50": 0.063296,
+          "width_80": 0.132429,
+          "interval_score_50": 0.159906,
+          "interval_score_80": 0.2494,
+          "pinball": 0.017799,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2632,
+          "coverage_50": 0.4673,
+          "coverage_80": 0.7629,
+          "coverage_error_50": -0.0327,
+          "coverage_error_80": -0.0371,
+          "width_50": 0.049247,
+          "width_80": 0.102055,
+          "interval_score_50": 0.114369,
+          "interval_score_80": 0.176365,
+          "pinball": 0.012682,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "filing_conformal": {
+      "config": {
+        "source": "filing",
+        "half_life_days": null,
+        "rolling_days": null,
+        "conformal": true
+      },
+      "overall": {
+        "n": 7756,
+        "coverage_50": 0.4799,
+        "coverage_80": 0.7928,
+        "coverage_error_50": -0.0201,
+        "coverage_error_80": -0.0072,
+        "width_50": 0.065206,
+        "width_80": 0.140421,
+        "interval_score_50": 0.144096,
+        "interval_score_80": 0.222776,
+        "pinball": 0.015992,
+        "conformal_adjusted_rate": 0.9572
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2595,
+          "coverage_50": 0.464,
+          "coverage_80": 0.7908,
+          "coverage_error_50": -0.036,
+          "coverage_error_80": -0.0092,
+          "width_50": 0.032199,
+          "width_80": 0.077475,
+          "interval_score_50": 0.081548,
+          "interval_score_80": 0.127854,
+          "pinball": 0.009042,
+          "conformal_adjusted_rate": 0.9588
+        },
+        "5": {
+          "n": 2582,
+          "coverage_50": 0.4706,
+          "coverage_80": 0.7881,
+          "coverage_error_50": -0.0294,
+          "coverage_error_80": -0.0119,
+          "width_50": 0.055186,
+          "width_80": 0.121782,
+          "interval_score_50": 0.126224,
+          "interval_score_80": 0.1951,
+          "pinball": 0.014001,
+          "conformal_adjusted_rate": 0.957
+        },
+        "20": {
+          "n": 2579,
+          "coverage_50": 0.5052,
+          "coverage_80": 0.7995,
+          "coverage_error_50": 0.0052,
+          "coverage_error_80": -0.0005,
+          "width_50": 0.108448,
+          "width_80": 0.222418,
+          "interval_score_50": 0.224925,
+          "interval_score_80": 0.345994,
+          "pinball": 0.024979,
+          "conformal_adjusted_rate": 0.9558
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4867,
+          "coverage_80": 0.806,
+          "coverage_error_50": -0.0133,
+          "coverage_error_80": 0.006,
+          "width_50": 0.072875,
+          "width_80": 0.159695,
+          "interval_score_50": 0.159011,
+          "interval_score_80": 0.245644,
+          "pinball": 0.017654,
+          "conformal_adjusted_rate": 1.0
+        },
+        "pre2020": {
+          "n": 2632,
+          "coverage_50": 0.4666,
+          "coverage_80": 0.7671,
+          "coverage_error_50": -0.0334,
+          "coverage_error_80": -0.0329,
+          "width_50": 0.050275,
+          "width_80": 0.102898,
+          "interval_score_50": 0.115059,
+          "interval_score_80": 0.178255,
+          "pinball": 0.012755,
+          "conformal_adjusted_rate": 0.8739
+        }
+      }
+    },
+    "filing_recency1460_conformal": {
+      "config": {
+        "source": "filing",
+        "half_life_days": 1460,
+        "rolling_days": null,
+        "conformal": true
+      },
+      "overall": {
+        "n": 7756,
+        "coverage_50": 0.4859,
+        "coverage_80": 0.7973,
+        "coverage_error_50": -0.0141,
+        "coverage_error_80": -0.0027,
+        "width_50": 0.06664,
+        "width_80": 0.143118,
+        "interval_score_50": 0.144616,
+        "interval_score_80": 0.224841,
+        "pinball": 0.016075,
+        "conformal_adjusted_rate": 0.9572
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2595,
+          "coverage_50": 0.4732,
+          "coverage_80": 0.7981,
+          "coverage_error_50": -0.0268,
+          "coverage_error_80": -0.0019,
+          "width_50": 0.033707,
+          "width_80": 0.079073,
+          "interval_score_50": 0.081931,
+          "interval_score_80": 0.128602,
+          "pinball": 0.009084,
+          "conformal_adjusted_rate": 0.9588
+        },
+        "5": {
+          "n": 2582,
+          "coverage_50": 0.4783,
+          "coverage_80": 0.7862,
+          "coverage_error_50": -0.0217,
+          "coverage_error_80": -0.0138,
+          "width_50": 0.056346,
+          "width_80": 0.123054,
+          "interval_score_50": 0.126521,
+          "interval_score_80": 0.197325,
+          "pinball": 0.01407,
+          "conformal_adjusted_rate": 0.957
+        },
+        "20": {
+          "n": 2579,
+          "coverage_50": 0.5064,
+          "coverage_80": 0.8077,
+          "coverage_error_50": 0.0064,
+          "coverage_error_80": 0.0077,
+          "width_50": 0.110083,
+          "width_80": 0.227647,
+          "interval_score_50": 0.225807,
+          "interval_score_80": 0.349226,
+          "pinball": 0.025116,
+          "conformal_adjusted_rate": 0.9558
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4891,
+          "coverage_80": 0.8056,
+          "coverage_error_50": -0.0109,
+          "coverage_error_80": 0.0056,
+          "width_50": 0.074061,
+          "width_80": 0.160942,
+          "interval_score_50": 0.159889,
+          "interval_score_80": 0.249191,
+          "pinball": 0.017794,
+          "conformal_adjusted_rate": 1.0
+        },
+        "pre2020": {
+          "n": 2632,
+          "coverage_50": 0.4799,
+          "coverage_80": 0.7812,
+          "coverage_error_50": -0.0201,
+          "coverage_error_80": -0.0188,
+          "width_50": 0.052192,
+          "width_80": 0.108418,
+          "interval_score_50": 0.114884,
+          "interval_score_80": 0.177438,
+          "pinball": 0.01273,
+          "conformal_adjusted_rate": 0.8739
+        }
+      }
+    },
+    "alldays_expanding": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": null,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.3947,
+        "coverage_80": 0.6719,
+        "coverage_error_50": -0.1053,
+        "coverage_error_80": -0.1281,
+        "width_50": 0.049341,
+        "width_80": 0.101016,
+        "interval_score_50": 0.141356,
+        "interval_score_80": 0.224631,
+        "pinball": 0.01578,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3304,
+          "coverage_80": 0.5802,
+          "coverage_error_50": -0.1696,
+          "coverage_error_80": -0.2198,
+          "width_50": 0.01766,
+          "width_80": 0.037688,
+          "interval_score_50": 0.083054,
+          "interval_score_80": 0.148108,
+          "pinball": 0.009483,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4006,
+          "coverage_80": 0.6931,
+          "coverage_error_50": -0.0994,
+          "coverage_error_80": -0.1069,
+          "width_50": 0.041153,
+          "width_80": 0.086478,
+          "interval_score_50": 0.124169,
+          "interval_score_80": 0.195684,
+          "pinball": 0.013823,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4535,
+          "coverage_80": 0.7428,
+          "coverage_error_50": -0.0465,
+          "coverage_error_80": -0.0572,
+          "width_50": 0.089417,
+          "width_80": 0.179293,
+          "interval_score_50": 0.217227,
+          "interval_score_80": 0.330611,
+          "pinball": 0.024076,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.3716,
+          "coverage_80": 0.6421,
+          "coverage_error_50": -0.1284,
+          "coverage_error_80": -0.1579,
+          "width_50": 0.051999,
+          "width_80": 0.106815,
+          "interval_score_50": 0.158354,
+          "interval_score_80": 0.253693,
+          "pinball": 0.017688,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4397,
+          "coverage_80": 0.7299,
+          "coverage_error_50": -0.0603,
+          "coverage_error_80": -0.0701,
+          "width_50": 0.044161,
+          "width_80": 0.089714,
+          "interval_score_50": 0.108227,
+          "interval_score_80": 0.16799,
+          "pinball": 0.012061,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_recency2920": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": 2920,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4004,
+        "coverage_80": 0.6765,
+        "coverage_error_50": -0.0996,
+        "coverage_error_80": -0.1235,
+        "width_50": 0.050259,
+        "width_80": 0.102766,
+        "interval_score_50": 0.141303,
+        "interval_score_80": 0.223881,
+        "pinball": 0.015766,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3342,
+          "coverage_80": 0.5844,
+          "coverage_error_50": -0.1658,
+          "coverage_error_80": -0.2156,
+          "width_50": 0.017928,
+          "width_80": 0.038325,
+          "interval_score_50": 0.082944,
+          "interval_score_80": 0.14733,
+          "pinball": 0.009462,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4076,
+          "coverage_80": 0.6982,
+          "coverage_error_50": -0.0924,
+          "coverage_error_80": -0.1018,
+          "width_50": 0.041924,
+          "width_80": 0.087997,
+          "interval_score_50": 0.124015,
+          "interval_score_80": 0.195007,
+          "pinball": 0.013803,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4597,
+          "coverage_80": 0.7475,
+          "coverage_error_50": -0.0403,
+          "coverage_error_80": -0.0525,
+          "width_50": 0.091134,
+          "width_80": 0.182394,
+          "interval_score_50": 0.217333,
+          "interval_score_80": 0.329815,
+          "pinball": 0.024075,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.3806,
+          "coverage_80": 0.6499,
+          "coverage_error_50": -0.1194,
+          "coverage_error_80": -0.1501,
+          "width_50": 0.053323,
+          "width_80": 0.109288,
+          "interval_score_50": 0.158244,
+          "interval_score_80": 0.252569,
+          "pinball": 0.017665,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.439,
+          "coverage_80": 0.7284,
+          "coverage_error_50": -0.061,
+          "coverage_error_80": -0.0716,
+          "width_50": 0.044286,
+          "width_80": 0.090055,
+          "interval_score_50": 0.108285,
+          "interval_score_80": 0.167967,
+          "pinball": 0.012065,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_recency1460": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": 1460,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4055,
+        "coverage_80": 0.6813,
+        "coverage_error_50": -0.0945,
+        "coverage_error_80": -0.1187,
+        "width_50": 0.051073,
+        "width_80": 0.104171,
+        "interval_score_50": 0.141305,
+        "interval_score_80": 0.223368,
+        "pinball": 0.015761,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3362,
+          "coverage_80": 0.5887,
+          "coverage_error_50": -0.1638,
+          "coverage_error_80": -0.2113,
+          "width_50": 0.018171,
+          "width_80": 0.038832,
+          "interval_score_50": 0.082849,
+          "interval_score_80": 0.146712,
+          "pinball": 0.009445,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4146,
+          "coverage_80": 0.7021,
+          "coverage_error_50": -0.0854,
+          "coverage_error_80": -0.0979,
+          "width_50": 0.042622,
+          "width_80": 0.089218,
+          "interval_score_50": 0.123925,
+          "interval_score_80": 0.194472,
+          "pinball": 0.013789,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4663,
+          "coverage_80": 0.7537,
+          "coverage_error_50": -0.0337,
+          "coverage_error_80": -0.0463,
+          "width_50": 0.09264,
+          "width_80": 0.184886,
+          "interval_score_50": 0.217523,
+          "interval_score_80": 0.32943,
+          "pinball": 0.02409,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.3884,
+          "coverage_80": 0.6573,
+          "coverage_error_50": -0.1116,
+          "coverage_error_80": -0.1427,
+          "width_50": 0.054525,
+          "width_80": 0.11138,
+          "interval_score_50": 0.158221,
+          "interval_score_80": 0.251811,
+          "pinball": 0.017655,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.439,
+          "coverage_80": 0.728,
+          "coverage_error_50": -0.061,
+          "coverage_error_80": -0.072,
+          "width_50": 0.044345,
+          "width_80": 0.090121,
+          "interval_score_50": 0.108333,
+          "interval_score_80": 0.167934,
+          "pinball": 0.01207,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_recency730": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": 730,
+        "rolling_days": null,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4106,
+        "coverage_80": 0.6884,
+        "coverage_error_50": -0.0894,
+        "coverage_error_80": -0.1116,
+        "width_50": 0.052376,
+        "width_80": 0.10629,
+        "interval_score_50": 0.141441,
+        "interval_score_80": 0.222875,
+        "pinball": 0.015769,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3416,
+          "coverage_80": 0.5933,
+          "coverage_error_50": -0.1584,
+          "coverage_error_80": -0.2067,
+          "width_50": 0.018571,
+          "width_80": 0.039591,
+          "interval_score_50": 0.082712,
+          "interval_score_80": 0.145855,
+          "pinball": 0.009422,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4192,
+          "coverage_80": 0.7079,
+          "coverage_error_50": -0.0808,
+          "coverage_error_80": -0.0921,
+          "width_50": 0.043751,
+          "width_80": 0.091065,
+          "interval_score_50": 0.123866,
+          "interval_score_80": 0.193802,
+          "pinball": 0.013778,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4713,
+          "coverage_80": 0.7645,
+          "coverage_error_50": -0.0287,
+          "coverage_error_80": -0.0355,
+          "width_50": 0.095026,
+          "width_80": 0.188645,
+          "interval_score_50": 0.21813,
+          "interval_score_80": 0.329481,
+          "pinball": 0.024149,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.396,
+          "coverage_80": 0.6674,
+          "coverage_error_50": -0.104,
+          "coverage_error_80": -0.1326,
+          "width_50": 0.056452,
+          "width_80": 0.114519,
+          "interval_score_50": 0.158347,
+          "interval_score_80": 0.251113,
+          "pinball": 0.017662,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.439,
+          "coverage_80": 0.7292,
+          "coverage_error_50": -0.061,
+          "coverage_error_80": -0.0708,
+          "width_50": 0.044432,
+          "width_80": 0.09025,
+          "interval_score_50": 0.108491,
+          "interval_score_80": 0.167839,
+          "pinball": 0.01208,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_rolling5y": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": null,
+        "rolling_days": 1825,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4116,
+        "coverage_80": 0.6886,
+        "coverage_error_50": -0.0884,
+        "coverage_error_80": -0.1114,
+        "width_50": 0.052374,
+        "width_80": 0.106026,
+        "interval_score_50": 0.141133,
+        "interval_score_80": 0.223189,
+        "pinball": 0.015749,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3423,
+          "coverage_80": 0.5937,
+          "coverage_error_50": -0.1577,
+          "coverage_error_80": -0.2063,
+          "width_50": 0.018629,
+          "width_80": 0.039589,
+          "interval_score_50": 0.082677,
+          "interval_score_80": 0.146041,
+          "pinball": 0.009423,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4208,
+          "coverage_80": 0.7094,
+          "coverage_error_50": -0.0792,
+          "coverage_error_80": -0.0906,
+          "width_50": 0.04376,
+          "width_80": 0.09085,
+          "interval_score_50": 0.123702,
+          "interval_score_80": 0.194177,
+          "pinball": 0.013771,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4721,
+          "coverage_80": 0.7634,
+          "coverage_error_50": -0.0279,
+          "coverage_error_80": -0.0366,
+          "width_50": 0.094951,
+          "width_80": 0.188069,
+          "interval_score_50": 0.217404,
+          "interval_score_80": 0.32986,
+          "pinball": 0.024093,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.3972,
+          "coverage_80": 0.6674,
+          "coverage_error_50": -0.1028,
+          "coverage_error_80": -0.1326,
+          "width_50": 0.056587,
+          "width_80": 0.114395,
+          "interval_score_50": 0.158016,
+          "interval_score_80": 0.25151,
+          "pinball": 0.017641,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4397,
+          "coverage_80": 0.7299,
+          "coverage_error_50": -0.0603,
+          "coverage_error_80": -0.0701,
+          "width_50": 0.044161,
+          "width_80": 0.089714,
+          "interval_score_50": 0.108227,
+          "interval_score_80": 0.16799,
+          "pinball": 0.012061,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_rolling3y": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": null,
+        "rolling_days": 1095,
+        "conformal": false
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4207,
+        "coverage_80": 0.693,
+        "coverage_error_50": -0.0793,
+        "coverage_error_80": -0.107,
+        "width_50": 0.05377,
+        "width_80": 0.108042,
+        "interval_score_50": 0.141875,
+        "interval_score_80": 0.223871,
+        "pinball": 0.015832,
+        "conformal_adjusted_rate": 0.0
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.3524,
+          "coverage_80": 0.5979,
+          "coverage_error_50": -0.1476,
+          "coverage_error_80": -0.2021,
+          "width_50": 0.01901,
+          "width_80": 0.040131,
+          "interval_score_50": 0.082605,
+          "interval_score_80": 0.145766,
+          "pinball": 0.009416,
+          "conformal_adjusted_rate": 0.0
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4285,
+          "coverage_80": 0.7129,
+          "coverage_error_50": -0.0715,
+          "coverage_error_80": -0.0871,
+          "width_50": 0.044914,
+          "width_80": 0.09245,
+          "interval_score_50": 0.124021,
+          "interval_score_80": 0.194163,
+          "pinball": 0.013803,
+          "conformal_adjusted_rate": 0.0
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4818,
+          "coverage_80": 0.7688,
+          "coverage_error_50": -0.0182,
+          "coverage_error_80": -0.0312,
+          "width_50": 0.097611,
+          "width_80": 0.191985,
+          "interval_score_50": 0.219388,
+          "interval_score_80": 0.332205,
+          "pinball": 0.024318,
+          "conformal_adjusted_rate": 0.0
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4106,
+          "coverage_80": 0.6758,
+          "coverage_error_50": -0.0894,
+          "coverage_error_80": -0.1242,
+          "width_50": 0.058719,
+          "width_80": 0.11749,
+          "interval_score_50": 0.158969,
+          "interval_score_80": 0.252353,
+          "pinball": 0.017751,
+          "conformal_adjusted_rate": 0.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4405,
+          "coverage_80": 0.7265,
+          "coverage_error_50": -0.0595,
+          "coverage_error_80": -0.0735,
+          "width_50": 0.044123,
+          "width_80": 0.089628,
+          "interval_score_50": 0.108558,
+          "interval_score_80": 0.16836,
+          "pinball": 0.012091,
+          "conformal_adjusted_rate": 0.0
+        }
+      }
+    },
+    "alldays_recency1460_conformal": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": 1460,
+        "rolling_days": null,
+        "conformal": true
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4695,
+        "coverage_80": 0.7796,
+        "coverage_error_50": -0.0305,
+        "coverage_error_80": -0.0204,
+        "width_50": 0.058732,
+        "width_80": 0.125866,
+        "interval_score_50": 0.140475,
+        "interval_score_80": 0.21696,
+        "pinball": 0.015591,
+        "conformal_adjusted_rate": 0.9572
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.4391,
+          "coverage_80": 0.7679,
+          "coverage_error_50": -0.0609,
+          "coverage_error_80": -0.0321,
+          "width_50": 0.026101,
+          "width_80": 0.064617,
+          "interval_score_50": 0.081049,
+          "interval_score_80": 0.13213,
+          "pinball": 0.009063,
+          "conformal_adjusted_rate": 0.9588
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.48,
+          "coverage_80": 0.7795,
+          "coverage_error_50": -0.02,
+          "coverage_error_80": -0.0205,
+          "width_50": 0.05067,
+          "width_80": 0.11073,
+          "interval_score_50": 0.123143,
+          "interval_score_80": 0.189622,
+          "pinball": 0.013653,
+          "conformal_adjusted_rate": 0.957
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4895,
+          "coverage_80": 0.7913,
+          "coverage_error_50": -0.0105,
+          "coverage_error_80": -0.0087,
+          "width_50": 0.099637,
+          "width_80": 0.202649,
+          "interval_score_50": 0.217623,
+          "interval_score_80": 0.329685,
+          "pinball": 0.0241,
+          "conformal_adjusted_rate": 0.9558
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4709,
+          "coverage_80": 0.7816,
+          "coverage_error_50": -0.0291,
+          "coverage_error_80": -0.0184,
+          "width_50": 0.065098,
+          "width_80": 0.141362,
+          "interval_score_50": 0.157024,
+          "interval_score_80": 0.24269,
+          "pinball": 0.017413,
+          "conformal_adjusted_rate": 1.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4667,
+          "coverage_80": 0.7756,
+          "coverage_error_50": -0.0333,
+          "coverage_error_80": -0.0244,
+          "width_50": 0.046324,
+          "width_80": 0.095663,
+          "interval_score_50": 0.108221,
+          "interval_score_80": 0.16681,
+          "pinball": 0.012042,
+          "conformal_adjusted_rate": 0.8737
+        }
+      }
+    },
+    "alldays_recency730_conformal": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": 730,
+        "rolling_days": null,
+        "conformal": true
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.475,
+        "coverage_80": 0.7818,
+        "coverage_error_50": -0.025,
+        "coverage_error_80": -0.0182,
+        "width_50": 0.059973,
+        "width_80": 0.127425,
+        "interval_score_50": 0.140718,
+        "interval_score_80": 0.217175,
+        "pinball": 0.015619,
+        "conformal_adjusted_rate": 0.9572
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.4453,
+          "coverage_80": 0.7679,
+          "coverage_error_50": -0.0547,
+          "coverage_error_80": -0.0321,
+          "width_50": 0.026518,
+          "width_80": 0.065046,
+          "interval_score_50": 0.081018,
+          "interval_score_80": 0.131929,
+          "pinball": 0.009059,
+          "conformal_adjusted_rate": 0.9588
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4831,
+          "coverage_80": 0.7823,
+          "coverage_error_50": -0.0169,
+          "coverage_error_80": -0.0177,
+          "width_50": 0.051382,
+          "width_80": 0.112003,
+          "interval_score_50": 0.123293,
+          "interval_score_80": 0.189827,
+          "pinball": 0.01367,
+          "conformal_adjusted_rate": 0.957
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4969,
+          "coverage_80": 0.7952,
+          "coverage_error_50": -0.0031,
+          "coverage_error_80": -0.0048,
+          "width_50": 0.102237,
+          "width_80": 0.205631,
+          "interval_score_50": 0.218235,
+          "interval_score_80": 0.330331,
+          "pinball": 0.024171,
+          "conformal_adjusted_rate": 0.9558
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4789,
+          "coverage_80": 0.7863,
+          "coverage_error_50": -0.0211,
+          "coverage_error_80": -0.0137,
+          "width_50": 0.066879,
+          "width_80": 0.14353,
+          "interval_score_50": 0.15731,
+          "interval_score_80": 0.242996,
+          "pinball": 0.017448,
+          "conformal_adjusted_rate": 1.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4675,
+          "coverage_80": 0.7729,
+          "coverage_error_50": -0.0325,
+          "coverage_error_80": -0.0271,
+          "width_50": 0.046514,
+          "width_80": 0.096036,
+          "interval_score_50": 0.108381,
+          "interval_score_80": 0.166849,
+          "pinball": 0.012054,
+          "conformal_adjusted_rate": 0.8737
+        }
+      }
+    },
+    "alldays_rolling5y_conformal": {
+      "config": {
+        "source": "alldays",
+        "half_life_days": null,
+        "rolling_days": 1825,
+        "conformal": true
+      },
+      "overall": {
+        "n": 7753,
+        "coverage_50": 0.4781,
+        "coverage_80": 0.7843,
+        "coverage_error_50": -0.0219,
+        "coverage_error_80": -0.0157,
+        "width_50": 0.060151,
+        "width_80": 0.128046,
+        "interval_score_50": 0.140466,
+        "interval_score_80": 0.217724,
+        "pinball": 0.015606,
+        "conformal_adjusted_rate": 0.9572
+      },
+      "by_horizon": {
+        "1": {
+          "n": 2594,
+          "coverage_50": 0.4472,
+          "coverage_80": 0.7718,
+          "coverage_error_50": -0.0528,
+          "coverage_error_80": -0.0282,
+          "width_50": 0.026695,
+          "width_80": 0.066133,
+          "interval_score_50": 0.081011,
+          "interval_score_80": 0.132274,
+          "pinball": 0.009064,
+          "conformal_adjusted_rate": 0.9588
+        },
+        "5": {
+          "n": 2581,
+          "coverage_50": 0.4897,
+          "coverage_80": 0.7842,
+          "coverage_error_50": -0.0103,
+          "coverage_error_80": -0.0158,
+          "width_50": 0.05192,
+          "width_80": 0.112762,
+          "interval_score_50": 0.123156,
+          "interval_score_80": 0.190071,
+          "pinball": 0.013662,
+          "conformal_adjusted_rate": 0.957
+        },
+        "20": {
+          "n": 2578,
+          "coverage_50": 0.4977,
+          "coverage_80": 0.7971,
+          "coverage_error_50": -0.0023,
+          "coverage_error_80": -0.0029,
+          "width_50": 0.102055,
+          "width_80": 0.205646,
+          "interval_score_50": 0.21762,
+          "interval_score_80": 0.33139,
+          "pinball": 0.024134,
+          "conformal_adjusted_rate": 0.9558
+        }
+      },
+      "by_period": {
+        "2020+": {
+          "n": 5124,
+          "coverage_50": 0.4832,
+          "coverage_80": 0.7888,
+          "coverage_error_50": -0.0168,
+          "coverage_error_80": -0.0112,
+          "width_50": 0.067316,
+          "width_80": 0.144787,
+          "interval_score_50": 0.157077,
+          "interval_score_80": 0.243779,
+          "pinball": 0.017439,
+          "conformal_adjusted_rate": 1.0
+        },
+        "pre2020": {
+          "n": 2629,
+          "coverage_50": 0.4682,
+          "coverage_80": 0.7756,
+          "coverage_error_50": -0.0318,
+          "coverage_error_80": -0.0244,
+          "width_50": 0.046186,
+          "width_80": 0.095418,
+          "interval_score_50": 0.108091,
+          "interval_score_80": 0.166943,
+          "pinball": 0.012033,
+          "conformal_adjusted_rate": 0.8737
+        }
+      }
+    }
+  },
+  "comparisons_vs_filing_expanding": {
+    "filing_recency1460": {
+      "mean_pinball_diff": 1e-06,
+      "relative_diff": 0.0,
+      "ci95": [
+        -4e-05,
+        4.9e-05
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "filing_conformal": {
+      "mean_pinball_diff": -7e-05,
+      "relative_diff": -0.0043,
+      "ci95": [
+        -0.000126,
+        -1.6e-05
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "filing_recency1460_conformal": {
+      "mean_pinball_diff": 1.3e-05,
+      "relative_diff": 0.0008,
+      "ci95": [
+        -5.6e-05,
+        8.5e-05
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_expanding": {
+      "mean_pinball_diff": -0.000288,
+      "relative_diff": -0.0179,
+      "ci95": [
+        -0.000445,
+        -0.000167
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_recency2920": {
+      "mean_pinball_diff": -0.000302,
+      "relative_diff": -0.0188,
+      "ci95": [
+        -0.000459,
+        -0.000181
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_recency1460": {
+      "mean_pinball_diff": -0.000307,
+      "relative_diff": -0.0191,
+      "ci95": [
+        -0.000465,
+        -0.000188
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_recency730": {
+      "mean_pinball_diff": -0.000299,
+      "relative_diff": -0.0186,
+      "ci95": [
+        -0.000452,
+        -0.000179
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_rolling5y": {
+      "mean_pinball_diff": -0.000319,
+      "relative_diff": -0.0199,
+      "ci95": [
+        -0.00048,
+        -0.000198
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_rolling3y": {
+      "mean_pinball_diff": -0.000236,
+      "relative_diff": -0.0147,
+      "ci95": [
+        -0.000401,
+        -0.000109
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_recency1460_conformal": {
+      "mean_pinball_diff": -0.000477,
+      "relative_diff": -0.0297,
+      "ci95": [
+        -0.00064,
+        -0.000349
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_recency730_conformal": {
+      "mean_pinball_diff": -0.000449,
+      "relative_diff": -0.028,
+      "ci95": [
+        -0.000608,
+        -0.000319
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    },
+    "alldays_rolling5y_conformal": {
+      "mean_pinball_diff": -0.000462,
+      "relative_diff": -0.0288,
+      "ci95": [
+        -0.000636,
+        -0.000325
+      ],
+      "n_dates": 1024,
+      "sign_convention": "negative = variant pinball lower (improvement)"
+    }
+  },
+  "selection_rule": "eligible |cov80 err|<=0.02 and |cov50 err|<=0.03, lowest pinball; else lowest coverage-error sum",
+  "eligible_variants": [
+    "filing_conformal",
+    "filing_recency1460_conformal",
+    "alldays_recency730_conformal",
+    "alldays_rolling5y_conformal"
+  ],
+  "chosen_variant": "alldays_rolling5y_conformal",
+  "final_calibration_factors": {
+    "filing_conformal": {
+      "1": {
+        "pool_n": 2595,
+        "adj50": 0.29602617188567404,
+        "adj80": 0.4014859525843004,
+        "median_adj80_during_backtest": 0.4
+      },
+      "5": {
+        "pool_n": 2582,
+        "adj50": 0.23389309592839344,
+        "adj80": 0.283869368263902,
+        "median_adj80_during_backtest": 0.3176
+      },
+      "20": {
+        "pool_n": 2579,
+        "adj50": 0.21959787822649168,
+        "adj80": 0.2939101872028717,
+        "median_adj80_during_backtest": 0.3292
+      }
+    },
+    "filing_recency1460_conformal": {
+      "1": {
+        "pool_n": 2595,
+        "adj50": 0.19523055322202154,
+        "adj80": 0.22801465433007093,
+        "median_adj80_during_backtest": 0.2369
+      },
+      "5": {
+        "pool_n": 2582,
+        "adj50": 0.14677264748319563,
+        "adj80": 0.14864704648779797,
+        "median_adj80_during_backtest": 0.1554
+      },
+      "20": {
+        "pool_n": 2579,
+        "adj50": 0.1433548727910099,
+        "adj80": 0.1636055793847976,
+        "median_adj80_during_backtest": 0.1964
+      }
+    },
+    "alldays_recency1460_conformal": {
+      "1": {
+        "pool_n": 2594,
+        "adj50": 0.6546523483213292,
+        "adj80": 0.8539245407370567,
+        "median_adj80_during_backtest": 0.7714
+      },
+      "5": {
+        "pool_n": 2581,
+        "adj50": 0.24746495997596807,
+        "adj80": 0.2971130513227328,
+        "median_adj80_during_backtest": 0.2952
+      },
+      "20": {
+        "pool_n": 2578,
+        "adj50": 0.08484934988882842,
+        "adj80": 0.12179613145409154,
+        "median_adj80_during_backtest": 0.1319
+      }
+    },
+    "alldays_recency730_conformal": {
+      "1": {
+        "pool_n": 2594,
+        "adj50": 0.6181984806314548,
+        "adj80": 0.8207810067088213,
+        "median_adj80_during_backtest": 0.7279
+      },
+      "5": {
+        "pool_n": 2581,
+        "adj50": 0.21790372574805517,
+        "adj80": 0.27362786828655883,
+        "median_adj80_during_backtest": 0.2736
+      },
+      "20": {
+        "pool_n": 2578,
+        "adj50": 0.07747169730945172,
+        "adj80": 0.10691287653956429,
+        "median_adj80_during_backtest": 0.1178
+      }
+    },
+    "alldays_rolling5y_conformal": {
+      "1": {
+        "pool_n": 2594,
+        "adj50": 0.5991593094907408,
+        "adj80": 0.8382710425640063,
+        "median_adj80_during_backtest": 0.7896
+      },
+      "5": {
+        "pool_n": 2581,
+        "adj50": 0.21371769242282945,
+        "adj80": 0.27444049333752607,
+        "median_adj80_during_backtest": 0.2757
+      },
+      "20": {
+        "pool_n": 2578,
+        "adj50": 0.07123787832497942,
+        "adj80": 0.09322923376111758,
+        "median_adj80_during_backtest": 0.1216
+      }
+    }
+  },
+  "demo_calibrated_ranges": {
+    "NVDA": {
+      "1": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 1.88,
+        "raw_pct": {
+          "0.1": -3.65,
+          "0.25": -1.71,
+          "0.5": 0.23,
+          "0.75": 2.0,
+          "0.9": 3.86
+        },
+        "calibrated_pct": {
+          "0.1": -6.79,
+          "0.25": -2.82,
+          "0.5": 0.23,
+          "0.75": 3.11,
+          "0.9": 7.0
+        }
+      },
+      "5": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 4.5,
+        "raw_pct": {
+          "0.1": -7.85,
+          "0.25": -3.71,
+          "0.5": 0.83,
+          "0.75": 5.21,
+          "0.9": 9.64
+        },
+        "calibrated_pct": {
+          "0.1": -10.24,
+          "0.25": -4.66,
+          "0.5": 0.83,
+          "0.75": 6.16,
+          "0.9": 12.04
+        }
+      },
+      "20": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 8.59,
+        "raw_pct": {
+          "0.1": -14.82,
+          "0.25": -5.87,
+          "0.5": 2.78,
+          "0.75": 11.81,
+          "0.9": 23.27
+        },
+        "calibrated_pct": {
+          "0.1": -16.59,
+          "0.25": -6.5,
+          "0.5": 2.78,
+          "0.75": 12.44,
+          "0.9": 25.04
+        }
+      }
+    },
+    "AAPL": {
+      "1": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 0.88,
+        "raw_pct": {
+          "0.1": -1.9,
+          "0.25": -0.81,
+          "0.5": 0.09,
+          "0.75": 0.95,
+          "0.9": 1.97
+        },
+        "calibrated_pct": {
+          "0.1": -3.52,
+          "0.25": -1.34,
+          "0.5": 0.09,
+          "0.75": 1.48,
+          "0.9": 3.59
+        }
+      },
+      "5": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 2.39,
+        "raw_pct": {
+          "0.1": -4.54,
+          "0.25": -1.99,
+          "0.5": 0.39,
+          "0.75": 2.84,
+          "0.9": 5.01
+        },
+        "calibrated_pct": {
+          "0.1": -5.85,
+          "0.25": -2.51,
+          "0.5": 0.39,
+          "0.75": 3.36,
+          "0.9": 6.32
+        }
+      },
+      "20": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 5.43,
+        "raw_pct": {
+          "0.1": -8.1,
+          "0.25": -4.18,
+          "0.5": 1.64,
+          "0.75": 6.46,
+          "0.9": 10.68
+        },
+        "calibrated_pct": {
+          "0.1": -8.98,
+          "0.25": -4.56,
+          "0.5": 1.64,
+          "0.75": 6.84,
+          "0.9": 11.56
+        }
+      }
+    },
+    "JPM": {
+      "1": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 0.82,
+        "raw_pct": {
+          "0.1": -1.66,
+          "0.25": -0.71,
+          "0.5": 0.14,
+          "0.75": 0.9,
+          "0.9": 1.72
+        },
+        "calibrated_pct": {
+          "0.1": -3.08,
+          "0.25": -1.19,
+          "0.5": 0.14,
+          "0.75": 1.38,
+          "0.9": 3.14
+        }
+      },
+      "5": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 2.04,
+        "raw_pct": {
+          "0.1": -3.65,
+          "0.25": -1.59,
+          "0.5": 0.6,
+          "0.75": 2.44,
+          "0.9": 4.34
+        },
+        "calibrated_pct": {
+          "0.1": -4.75,
+          "0.25": -2.02,
+          "0.5": 0.6,
+          "0.75": 2.88,
+          "0.9": 5.44
+        }
+      },
+      "20": {
+        "n_windows": 1255,
+        "typical_abs_move_pct": 4.84,
+        "raw_pct": {
+          "0.1": -6.8,
+          "0.25": -2.89,
+          "0.5": 1.44,
+          "0.75": 6.27,
+          "0.9": 9.5
+        },
+        "calibrated_pct": {
+          "0.1": -7.55,
+          "0.25": -3.21,
+          "0.5": 1.44,
+          "0.75": 6.59,
+          "0.9": 10.26
+        }
+      }
+    }
+  }
+}
