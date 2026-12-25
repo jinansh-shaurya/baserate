@@ -1,0 +1,66 @@
+# BaseRate local / judging deploy.
+#
+#   docker compose up demo                 # static demo on :8000
+#   docker compose --profile batch run --rm batch
+#                                          # mock proof batch, exits when done
+#
+# Scale-to-zero shape: `demo` is pure static files (any static host or a
+# scale-to-zero container service can serve it; it must stay up through
+# judging, so prefer static hosting over an always-on paid endpoint).
+# `batch` is run-to-completion behind a profile: it never starts with
+# `docker compose up`, and --rm removes it afterwards. Nothing here needs
+# a bank card or paid billing; live Nebius mode is opt-in via .env plus
+# the proof harness's explicit --live confirmations. See docs/deploy.md.
+
+services:
+  demo:
+    build: .
+    image: baserate:latest
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      NEBIUS_MODE: mock
+    healthcheck:
+      test: ["CMD", "python3", "deploy/healthcheck.py"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  batch:
+    build: .
+    image: baserate:latest
+    profiles: ["batch"]
+    # Safe default: offline mock proof, no spend. For the live Jan 3 proof,
+    # override the command with --live + manifest + confirmations, and put
+    # NEBIUS_* in .env (never committed). Token Factory stays excluded.
+    command:
+      - python3
+      - -m
+      - baserate.proof_harness
+      - --mock-demo
+      - --ledger
+      - /app/proof_output/proof_ledger.jsonl
+      - --out-dir
+      - /app/proof_output
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NEBIUS_MODE: ${NEBIUS_MODE:-mock}
+    volumes:
+      - ./proof_output:/app/proof_output
+    restart: "no"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

@@ -26,8 +26,8 @@ Token Factory is not required.
 > labelled `mock_keyword_pilot` in data and UI. No Nebius inference has run
 > yet. Analogues are real same-ticker prior-filing events
 > (`scripts/build_real_analogues.py`) matched by ticker/form/volatility
-> only, not filing content: NVDA (n=29, 20d width ratio 0.945), AAPL
-> (n=37, 1.0372) and JPM (n=29, 1.1553) all "no clear change" (width
+> only, not filing content: NVDA (n=29, 20d width ratio 0.9908), AAPL
+> (n=37, 1.0498) and JPM (n=29, 1.1387) all "no clear change" (width
 > tested; paginated EDGAR history, 44 filings/ticker back to 2016).
 > Sample fixtures (`DEMO`) remain in `tests/` only.
 
@@ -37,6 +37,8 @@ Token Factory is not required.
 ./run_tests.sh                 # all tests, offline, stdlib only
 ./build_demo.sh                # regenerate frontend/data.json (needs ../baserate-data; else keeps committed)
 cd frontend && python3 -m http.server   # open http://localhost:8000
+docker compose up demo                  # or containerised (docs/deploy.md)
+docker compose --profile batch run --rm batch   # mock proof batch, exits
 ```
 
 Python 3.10+; no third-party dependencies. The frontend fetches
@@ -57,6 +59,8 @@ analogues.py ───► similar-case retrieval + width-ratio verdict
 eval_harness.py ► walk-forward A/B/C ablation (go/no-go evidence)
 fetch_data.py ──► free public sources (Wikipedia / Stooq / SEC EDGAR), cached
 nebius_client.py ► Nebius AI Cloud batch extraction client (mock default,
+proof_harness.py ► Jan 3 proof job: ledger, validator gate, spend caps
+extraction_pipeline.py ► 500-filing validation sample -> mock extraction
                    budget guardrails, env-only config, no secrets in repo)
 ```
 
@@ -76,7 +80,10 @@ Honesty rules baked into the code:
 
 ```
 src/baserate/   base_rates, validator, build_data, analogues, sec_ingest,
-                eval_harness, nebius_client, fetch_data
+                eval_harness, nebius_client, proof_harness,
+                extraction_pipeline, fetch_data
+Dockerfile      static demo image + batch job (command override)
+docker-compose.yml  demo service + profile-gated batch, scale-to-zero
 scripts/        build_pilot_signals.py, build_real_analogues.py (real demo)
 data/           master_real.json (ticker name/sector/CIK for the demo)
 frontend/       static demo page + generated real data.json (NVDA/AAPL/JPM)

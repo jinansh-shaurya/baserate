@@ -17,9 +17,17 @@ data/output/
 output/
 cache/
 build/
+proof_output/
 *.log
 
 # OS / editor
 .DS_Store
 .idea/
 .vscode/
+
+# Filing text cache — never commit (GBs, SEC re-fetchable)
+texts_all/
+**/texts_all/
+output_phase14/
+*.jsonl
+!docs/**/*.json

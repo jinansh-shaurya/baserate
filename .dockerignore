@@ -1,0 +1,28 @@
+# Keep the image small and secret-free.
+.git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Fetched/generated data (licence-check before publishing any of it);
+# the demo's committed frontend/data.json is the only data that ships.
+build/
+data/output/
+output/
+cache/
+proof_output/
+*.log
+.DS_Store
+.idea/
+.vscode/
+tests/
+docs/
+
+texts_all/
+**/texts_all/
