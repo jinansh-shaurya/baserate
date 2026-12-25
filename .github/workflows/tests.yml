@@ -26,4 +26,4 @@ jobs:
         with:
           node-version: "20"
       - name: Run full offline test suite
-        run: ./run_tests.sh
+        run: bash run_tests.sh
