@@ -1,0 +1,69 @@
+{
+  "labeller": "demo_a",
+  "pack_id": "gt-demo",
+  "labelled_at": "2026-12-25",
+  "filings": [
+    {
+      "accession": "0000000000-26-000001",
+      "ticker": "DEMO",
+      "form": "10-Q",
+      "filed_at": "2026-01-01",
+      "report_date": "2025-12-31",
+      "edgar_url": null,
+      "overall_uncertainty": "wider",
+      "minutes_spent": 9,
+      "notes": "fictional demo",
+      "signals": [
+        {
+          "category": "supply_chain",
+          "change_vs_prior": "increased",
+          "uncertainty_effect": "wider",
+          "section": "Risk Factors",
+          "evidence_quote": "lead times for key components extended to 40 weeks during the quarter",
+          "summary": "Component lead times extended to 40 weeks"
+        },
+        {
+          "category": "demand",
+          "change_vs_prior": "increased",
+          "uncertainty_effect": "unchanged",
+          "section": "MD&A",
+          "evidence_quote": "orders from data center customers grew strongly year over year",
+          "summary": "Data center orders grew strongly"
+        }
+      ]
+    },
+    {
+      "accession": "0000000000-26-000002",
+      "ticker": "DEMO",
+      "form": "10-Q",
+      "filed_at": "2026-01-01",
+      "report_date": "2025-12-31",
+      "edgar_url": null,
+      "overall_uncertainty": "unchanged",
+      "minutes_spent": 9,
+      "notes": "fictional demo",
+      "signals": [
+        {
+          "category": "liquidity",
+          "change_vs_prior": "unchanged",
+          "uncertainty_effect": "unchanged",
+          "section": "MD&A",
+          "evidence_quote": "cash and equivalents were 12 billion at quarter end",
+          "summary": "Cash was 12 billion at quarter end"
+        }
+      ]
+    },
+    {
+      "accession": "0000000000-26-000003",
+      "ticker": "DEMO",
+      "form": "10-Q",
+      "filed_at": "2026-01-01",
+      "report_date": "2025-12-31",
+      "edgar_url": null,
+      "overall_uncertainty": "insufficient_evidence",
+      "minutes_spent": 9,
+      "notes": "fictional demo",
+      "signals": []
+    }
+  ]
+}
