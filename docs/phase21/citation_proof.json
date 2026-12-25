@@ -1,0 +1,13 @@
+{
+  "ledger_rows": 4000,
+  "validator_passed_section_rows": 3762,
+  "filings_with_passed_sections": 1971,
+  "tickers": 498,
+  "citations_total": 12793,
+  "citations_verbatim": 12793,
+  "citation_validity": 1.0,
+  "gate_ge_98pct": true,
+  "failures": [],
+  "missing_text_accessions": [],
+  "method": "whitespace-normalized substring check of every evidence_quote against full normalized filing text, recomputed from disk (not pipeline self-report)"
+}

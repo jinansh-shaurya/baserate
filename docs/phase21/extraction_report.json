@@ -1,0 +1,74 @@
+{
+  "extraction_method": "mock_keyword_pipeline",
+  "mock_only_no_nebius_spend": true,
+  "target_sample": 2000,
+  "sample_filings": 2000,
+  "sample_shortfall": 0,
+  "manifest_rejected_rows": 122,
+  "texts_on_disk": 2000,
+  "fetch_queue_filings": 0,
+  "fetch_eta_seconds_at_5rps": 0.0,
+  "section_rows": 4000,
+  "status_counts": {
+    "ok": 3018,
+    "insufficient_evidence": 744,
+    "section_absent": 185,
+    "section_missing": 49,
+    "rejected_oversize": 4
+  },
+  "missing_reason_counts": {
+    "absent_no_item": 162,
+    "amendment_partial": 23,
+    "heading_unparsed": 49
+  },
+  "insufficient_reason_counts": {
+    "incorporated_by_reference": 19,
+    "no_keyword_match": 43,
+    "no_material_change": 512,
+    "short_section_no_keyword": 170
+  },
+  "usable_as_no_change_rows": 512,
+  "ok_rate_present_sections": 0.7911,
+  "filings_with_ok_section": 1955,
+  "validator_pass_rate": 1.0,
+  "citation_validity": 1.0,
+  "citations_verbatim": 12793,
+  "citations_total": 12793,
+  "signals_total": 12793,
+  "category_distribution": {
+    "liquidity": 2567,
+    "demand": 2146,
+    "margins": 1768,
+    "regulation": 1743,
+    "guidance": 1625,
+    "supply_chain": 1337,
+    "competition": 873,
+    "litigation": 734
+  },
+  "excerpt_tokens_max": 11988,
+  "historical_excerpt_tokens_max": 3002,
+  "historical_cap_tokens": 3000,
+  "mean_estimated_cost_per_section_usd": 0.00122,
+  "cost_basis": "historical_tier",
+  "extrapolated_cost_500_filings_usd": 1.22,
+  "extrapolated_cost_31525_filings_usd": 76.92,
+  "gates": {
+    "citation_validity_ge_98pct": true,
+    "validator_pass_rate_ge_95pct": true,
+    "texts_cover_full_sample": true
+  },
+  "next_step": "sample complete; human-label pack next",
+  "scale": {
+    "universe_unique_accessions": 21020,
+    "manifest_rejected_duplicate_or_invalid": 122,
+    "sample_tickers": 500,
+    "sample_sectors": 11,
+    "filings_already_in_ledger": 74,
+    "filings_extracted_this_run": 1926,
+    "workers": 4,
+    "extract_elapsed_seconds": 1252.4,
+    "filings_per_minute_this_run": 92.3,
+    "ledger_rows_total": 4000,
+    "chunk_complete": true
+  }
+}
