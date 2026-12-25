@@ -17,7 +17,7 @@ CATEGORIES = {"guidance","demand","margins","liquidity","supply_chain","regulati
 CHANGE = {"new","increased","decreased","unchanged","removed","unclear"}
 UNCERTAINTY = {"wider","narrower","unchanged","unclear","more_uncertainty","less_uncertainty","neutral"}
 OVERALL = {"wider","narrower","unchanged","insufficient_evidence"}
-SECTIONS = {"MD&A","Risk Factors","mdna","risk_factors","liquidity"}
+SECTIONS = {"MD&A","Risk Factors","mdna","risk_factors","liquidity","8-K body"}  # + "8-K Item N.NN" (phase 18)
 BANNED = re.compile(r"\b(buy|sell|hold|bullish|bearish|price target|guaranteed|will rise|will fall|will go up|will go down|recommend|outperform|underperform|overweight|underweight)\b", re.I)
 
 def norm(s): return re.sub(r"\s+", " ", s or "").strip().lower()
@@ -54,7 +54,7 @@ def validate(extraction: dict, source_text: str) -> dict:
             errors.append(f"{p} invalid change_vs_prior: {s['change_vs_prior']}")
         if s.get("uncertainty_effect") and s["uncertainty_effect"] not in UNCERTAINTY:
             errors.append(f"{p} invalid uncertainty_effect: {s['uncertainty_effect']}")
-        if s.get("section") and s["section"] not in SECTIONS:
+        if s.get("section") and s["section"] not in SECTIONS and not str(s["section"]).startswith("8-K Item "):
             warnings.append(f"{p} unusual section: {s['section']}")
         q = s.get("evidence_quote") or ""
         if q:
